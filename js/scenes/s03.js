@@ -1,3 +1,10 @@
+// BEAT TABLOSU (st.p → konuşma Rev6 §2, 3.-4. paragraf, ~40 sn; pin +=800%):
+//  0.00–0.05  dinlenme: "Yön veren: prompt"                      ← "Peki neyi sileceğini nereden biliyor?"
+//  0.05–0.22  prompt daktiloyla yazılır (dinlenme →0.28)          ← "Diyelim ki 'gün batımında deniz feneri' yazdık"
+//  0.28–0.42  kelimeler kümelere, bağlar + alt satır (→0.50)      ← "Okumuyor; sayılara, anlam haritasına çeviriyor"
+//  0.50–0.56  metin B "Neresi fazlalık?" (eşik .52, geçiş .8 sn; dinlenme →.60) ← "Bu karın hangi kısmı ona ait değil?"
+//  0.60–0.72  noktalar fener düzenine dizilir (→0.76)              ← "Turuncu gökyüzü ve dikey bir leke"
+//  0.76–0.88  fotoğraf netleşir; 0.88–1 dinlenme                   ← "Sonra fener, en sonunda dalgalar"
 // SAHİBİ: işçi 'anlatim'. S3 — Prompt / anlam haritası (slayt 6-7). Metinler SPEC.md'den birebir.
 // OLAY: prompt daktiloyla yazılır → kelimeler Three.js uzayında nokta kümelerine dönüşür (anlam haritası)
 // → prompt yönü kümeleri çeker, noktalar fener görüntüsüne dizilir → fener netleşir.
@@ -163,32 +170,32 @@ export default async function init(el, ctx) {
 
   const render = (time) => {
     const p = st.p;
-    const typed = Math.round(ss(0.02, 0.24, p) * chars.length);   // daktilo
-    const words = ss(0.02, 0.24, p) * 4 + (p > 0.24 ? 0.5 : 0);   // yazılan kelime sayısı
-    const clus = ss(0.16, 0.42, p);                               // anlam haritası
-    const im = ss(0.52, 0.78, p);                                 // fener görüntüsüne dizilme
-    const reveal = ss(0.60, 0.86, p);                             // fotoğraf noktalarla örtüşerek belirir
+    const typed = Math.round(ss(0.05, 0.22, p) * chars.length);   // daktilo
+    const words = ss(0.05, 0.22, p) * 4 + (p > 0.22 ? 0.5 : 0);   // yazılan kelime sayısı
+    const clus = ss(0.28, 0.42, p);                               // anlam haritası
+    const im = ss(0.60, 0.72, p);                                 // fener görüntüsüne dizilme
+    const reveal = ss(0.76, 0.88, p);                             // fotoğraf noktalarla örtüşerek belirir
 
     if (typed !== lastTyped) {
       lastTyped = typed;
       chars.forEach((c, i) => { c.style.opacity = i < typed ? 1 : 0; });
-      caret.style.opacity = typed < chars.length || p < 0.3 ? 1 : 0;
+      caret.style.opacity = typed < chars.length || p < 0.28 ? 1 : 0;
     }
-    sub.style.opacity = ss(0.3, 0.42, p);
-    sub.style.transform = `translateY(${(1 - ss(0.3, 0.42, p)) * 16}px)`;
+    sub.style.opacity = ss(0.34, 0.44, p);
+    sub.style.transform = `translateY(${(1 - ss(0.34, 0.44, p)) * 16}px)`;
 
     U.uTime.value = time * 0.001;
     U.uWords.value = words; U.uClus.value = clus; U.uImg.value = im;
     U.uFade.value = 1 - 0.85 * reveal;
-    lmat.opacity = 0.5 * ss(0.3, 0.45, p) * (1 - ss(0.5, 0.62, p));
+    lmat.opacity = 0.5 * ss(0.34, 0.44, p) * (1 - ss(0.58, 0.66, p));
     // haritada yavaş dönüş; prompt çekince düzlem kameraya döner
-    const settle = 1 - ss(0.5, 0.8, p);
+    const settle = 1 - ss(0.58, 0.76, p);
     mouse.sx += (mouse.x - mouse.sx) * 0.06; mouse.sy += (mouse.y - mouse.sy) * 0.06;
     group.rotation.y = settle * (-0.7 + p * 2.6 + Math.sin(time * 0.00012) * 0.2 + mouse.sx * 0.25);
     group.rotation.x = settle * (0.18 - p * 0.3 + mouse.sy * 0.15);
     // kamera: uzaktan haritanın içine dalış, sonra fener düzlemine oturur
-    const dive = ss(0.1, 0.45, p) * settle;
-    camera.position.set(mouse.sx * 0.3 * settle, mouse.sy * 0.2 * settle, CAM_Z + 2.2 * (1 - ss(0, 0.3, p)) * settle - 1.6 * dive);
+    const dive = ss(0.22, 0.44, p) * settle;
+    camera.position.set(mouse.sx * 0.3 * settle, mouse.sy * 0.2 * settle, CAM_Z + 2.2 * (1 - ss(0, 0.28, p)) * settle - 1.6 * dive);
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
 
@@ -201,13 +208,13 @@ export default async function init(el, ctx) {
     group.updateMatrixWorld();
     toks.forEach((t, i) => {
       v3.set(...ANCH[i]).applyMatrix4(group.matrixWorld).project(camera);
-      const on = clamp(words - i) * (1 - ss(0.52, 0.62, p));
+      const on = clamp(words - i) * (1 - ss(0.58, 0.66, p));
       t.style.transform = `translate(-50%,-50%) translate(${(v3.x * 0.5 + 0.5) * rect.width}px, ${(-v3.y * 0.5 + 0.5) * rect.height}px) scale(${0.85 + 0.15 * on})`;
       t.style.opacity = on;
       t.style.filter = `blur(${(1 - on) * 8}px)`;
     });
 
-    const ph = p > 0.55 ? 1 : 0;
+    const ph = p > 0.52 ? 1 : 0;
     if (ph !== lastPh) {
       lastPh = ph;
       gsap.to(ph ? a : b, { autoAlpha: 0, y: ph ? -28 : 28, filter: 'blur(12px)', duration: 0.55, ease: 'power2.out', overwrite: true });
@@ -226,7 +233,7 @@ export default async function init(el, ctx) {
 
   const tween = gsap.to(st, {
     p: 1, ease: 'none',
-    scrollTrigger: { trigger: el, start: 'top top', end: '+=550%', pin: true, scrub: 1, invalidateOnRefresh: true },
+    scrollTrigger: { trigger: el, start: 'top top', end: '+=800%', pin: true, scrub: 1, invalidateOnRefresh: true },
   });
   const cleanup = () => {
     if (disposed) return;
