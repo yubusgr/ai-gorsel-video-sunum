@@ -1,8 +1,13 @@
-.s13__film { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
-.s13__frame { position: absolute; inset: 0; }
+.s13__film { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); perspective: 1400px; }
+.s13__photos { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; transform-style: preserve-3d; }
+.s13__photo { position: absolute; width: min(30vw, 46vh * 16 / 9); aspect-ratio: 16 / 9; padding: 8px; border-radius: 10px; background: var(--bg-3); box-shadow: var(--glow-box); will-change: transform, opacity; }
+.s13__photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 6px; }
+.s13__frame { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: var(--bg); will-change: transform; transform-origin: 50% 50%; }
 .s13__frame video { width: 100%; height: 100%; object-fit: contain; display: block; background: var(--bg); }
-.s13__head { position: absolute; left: var(--gutter); bottom: clamp(24px, 6vh, 72px); padding: 14px 20px; border-radius: var(--radius); background: var(--scrim); box-shadow: var(--glow-soft); }
+.s13__head { position: absolute; z-index: 2; left: var(--gutter); bottom: clamp(24px, 6vh, 72px); padding: 14px 20px; border-radius: var(--radius); background: var(--scrim); box-shadow: var(--glow-soft); }
 .s13__head .h2 { margin: .2em 0 0; }
-.s13__count { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.s13__num { font-family: var(--font-display); font-size: var(--fs-giant); line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
-.s13__unit { font-family: var(--font-display); font-size: var(--fs-h2); color: var(--muted); margin: .1em 0 0; }
+.s13__end { position: relative; height: 60vh; height: 60svh; display: grid; place-items: center; overflow: hidden; }
+.s13__horizon { width: min(70vw, 900px); height: 1px; background: linear-gradient(90deg, rgba(var(--accent-rgb), 0), var(--accent), rgba(var(--accent-rgb), 0)); box-shadow: var(--glow-soft); }
+@media (prefers-reduced-motion: reduce) {
+  .s13__photos { display: none; }
+}
