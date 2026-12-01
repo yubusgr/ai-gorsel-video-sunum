@@ -71,12 +71,14 @@ export default async function init(el, ctx) {
   const scatter = [{ x: -.3, y: -.02, r: -11 }, { x: .02, y: -.1, r: 6 }, { x: .28, y: 0, r: -4 }];
   gsap.set(figs, { x: 0, y: (i) => 40 - i * 6, rotate: (i) => [-3, 2, -1][i], scale: .7, opacity: 0, zIndex: (i) => 3 - i, rotationX: 62, z: -400, transformPerspective: 1400 });
   gsap.timeline({ scrollTrigger: { trigger: a, start: 'top top', end: '+=200%', pin: true, scrub: .7, invalidateOnRefresh: true } })
-    .from(head.querySelector('.eyebrow'), { opacity: 0, y: 12, duration: .3 })
-    .from(st.words, { yPercent: 110, duration: .6, ease: 'expo.out', stagger: .08 }, '<')
-    .to(figs, { opacity: 1, y: (i) => -i * 6, rotationX: 48, z: (i) => -120 + i * 30, duration: .4, stagger: .08, ease: 'power2.out' }, '<.2')
+    // Konuşma sırası: "Arkadaki resimlere bakın" → kareler; "Hiçbiri kamerayla çekilmedi" → başlık;
+    // "Ne fotoğrafçı ne ressam, birkaç kelime" → ifadeler; ardından düzen.
+    .to(figs, { opacity: 1, y: (i) => -i * 6, rotationX: 48, z: (i) => -120 + i * 30, duration: .4, stagger: .08, ease: 'power2.out' })
     .to(figs, { x: (i) => scatter[i].x * table.clientWidth, y: (i) => scatter[i].y * table.clientHeight,
       rotate: (i) => scatter[i].r, rotationX: 28, rotationY: (i) => [18, 0, -18][i], z: (i) => [-60, 80, -40][i], scale: .8, duration: .9, ease: 'power3.out', stagger: .05 })
-    .from(head.querySelectorAll('.s01__p'), { opacity: 0, y: 18, stagger: .2, duration: .4 }, '<.3')
+    .from(head.querySelector('.eyebrow'), { opacity: 0, y: 12, duration: .3 })
+    .from(st.words, { yPercent: 110, duration: .6, ease: 'expo.out', stagger: .08 }, '<')
+    .from(head.querySelectorAll('.s01__p'), { opacity: 0, y: 18, stagger: .2, duration: .4 })
     .to(figs, { x: (i) => layout()[i].x, y: 0, rotate: 0, rotationX: 0, rotationY: 0, z: 0, scale: (i) => layout()[i].s, duration: .9, ease: 'power2.inOut', stagger: .05 })
     .to({}, { duration: .4 });
 

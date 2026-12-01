@@ -2,7 +2,7 @@
 .s00 { overflow: clip; }
 .s00__stage { perspective: 1200px; position: relative; height: 100vh; height: 100svh; overflow: clip; background: var(--bg); isolation: isolate; }
 .s00__img { position: absolute; inset: 0; }
-.s00__img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); }
+.s00__img img { width: 100%; height: 100%; object-fit: contain; filter: saturate(.85); }
 /* Delik açan katman: siyah zemin + beyaz harf, multiply → görsel yalnız harf içinde görünür. */
 .s00__knock { position: absolute; inset: 0; display: grid; place-items: center; background: #000; mix-blend-mode: multiply;
   will-change: transform; pointer-events: none; }
