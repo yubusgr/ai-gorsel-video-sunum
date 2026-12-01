@@ -16,6 +16,13 @@
   #s02 .s02-grid { grid-template-columns: 1fr; }
 }
 /* v2: buğu silme — glow netleştikçe artar */
-#s02 .s02-frame { --glow: .35; box-shadow: 0 0 0 1px rgba(var(--accent-rgb), calc(.12 + .2 * var(--glow))), 0 0 calc(80px * var(--glow)) rgba(var(--accent-rgb), calc(.22 * var(--glow))), 0 20px 80px rgba(0, 0, 0, .55); }
+#s02 .s02-frame { --glow: .35; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) calc((.12 + .2 * var(--glow)) * 100%), transparent), 0 0 calc(80px * var(--glow)) color-mix(in srgb, var(--accent) calc((.22 * var(--glow)) * 100%), transparent), 0 20px 80px color-mix(in srgb, #000 55%, transparent); }
 #s02 .s02-text { will-change: transform, opacity, filter; }
 #s02 .s02-text .h1 { font-size: clamp(2.6rem, 5.6vw, 6rem); }
+
+/* son tur: okunabilirlik (≥20px) + ikincil yazı tonu */
+#s02 .muted { color: var(--text-2, var(--text)); }
+#s02 .eyebrow { font-size: max(20px, var(--fs-eyebrow)); color: var(--text-2, var(--text)); }
+#s02.is-lite .s02-glow { display: none; }
+#s02.is-lite .s02-frame { box-shadow: none; }
+#s02.is-lite .glow { text-shadow: none; }

@@ -7,6 +7,8 @@
 //  .34–.52 alt bantta "Her kare bir öncekine uymalı" → "Zor kısmı şu: her kare bir öncekiyle uyumlu olmalı" (dinlenme .44–.52)
 //  .52–.78 alt şeritte kareler kayar/titrer/kopar → "Olmazsa yüz kayıyor, eller eriyor… kısa ve pahalı" (dinlenme .66–.78)
 //  .78–1   şeritler geri çekilir, ifade ortaya büyür → "İki yolu var… nereden başladı?" (dinlenme .9–1)
+// Palet yardımcıları: renkler token'dan okunur (sabit renk yok)
+const HAFIF = () => !!window.__sunum?.hafif;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 const ss = (t) => t * t * (3 - 2 * t);
@@ -15,6 +17,7 @@ const REP = 2; // her dizi 2 kez → uzun şerit
 export default async function init(el, ctx) {
   const { gsap } = ctx;
   await ctx.loadCSS('../css/scenes/s05.css');
+  el.classList.toggle('is-lite', HAFIF());
   const good = ctx.sequence.framesFrom(ctx.asset('seq/tutarli'), 10);
   const bad = ctx.sequence.framesFrom(ctx.asset('seq/tutarsiz'), 10);
   const strip = (urls, cls, alt) => `<div class="s05-strip ${cls}" role="img" aria-label="${alt}"><div class="s05-track">${
@@ -48,7 +51,7 @@ export default async function init(el, ctx) {
 
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
   const onPointer = (e) => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; };
-  const fade = (n, t, y = 18) => { n.style.opacity = t; n.style.filter = t < 1 ? `blur(${((1 - t) * 14).toFixed(1)}px)` : 'none'; n.style.transform = `translateY(${((1 - t) * y).toFixed(1)}px)`; };
+  const fade = (n, t, y = 18) => { n.style.opacity = t; n.style.filter = t < 1 && !HAFIF() ? `blur(${((1 - t) * 14).toFixed(1)}px)` : 'none'; n.style.transform = `translateY(${((1 - t) * y).toFixed(1)}px)`; };
 
   function render(p) {
     const tSharp = ss(seg(p, .06, .22));
@@ -73,7 +76,7 @@ export default async function init(el, ctx) {
       const x = innerWidth * .55 - tFlow * (total - innerWidth * .6) * (st.bad ? 1.04 : 1);
       st.track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
       // birlikte netleşme: aynı gürültüden
-      st.s.style.filter = tSharp < 1 ? `blur(${((1 - tSharp) * 16).toFixed(1)}px) contrast(${(1.6 - .6 * tSharp).toFixed(2)}) grayscale(${(1 - tSharp).toFixed(2)})` : 'none';
+      st.s.style.filter = tSharp < 1 ? `${HAFIF() ? '' : `blur(${((1 - tSharp) * 16).toFixed(1)}px) `}contrast(${(1.6 - .6 * tSharp).toFixed(2)}) grayscale(${(1 - tSharp).toFixed(2)})` : 'none';
       st.frames.forEach((f, i) => {
         const fc = x + i * fw + fw / 2; // track başı ekranın solunda varsayılır
         const d = Math.abs(fc - cx) / fw;
@@ -96,7 +99,7 @@ export default async function init(el, ctx) {
   }
 
   if (ctx.reduced) { el.classList.add('is-static'); return; }
-  addEventListener('pointermove', onPointer, { passive: true });
+  if (window.__sunum?.fare === true) addEventListener('pointermove', onPointer, { passive: true });
   const state = { p: 0 };
   render(0);
   let vis = false;

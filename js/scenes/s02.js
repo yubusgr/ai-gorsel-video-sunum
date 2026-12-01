@@ -19,6 +19,11 @@ const block = (d, cls) => `
     ${d.phrases.map((p) => `<p class="lead muted">${p}</p>`).join('')}
   </div>`;
 
+// Palet yardımcıları: renkler token'dan okunur (sabit renk yok)
+const tok = (n) => { const style = getComputedStyle(document.documentElement); return style.getPropertyValue(n).trim() || style.color; };
+const rgbOf = (n) => { const v = tok(n); if (/^#[\da-f]{3}(?:[\da-f]{3})?$/i.test(v)) { const h = v.length === 4 ? v.slice(1).split('').map((c) => c + c).join('') : v.slice(1); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); } const parts = v.match(/[\d.]+/g); return parts?.length >= 3 ? parts.slice(0, 3).map(Number) : [0, 0, 0]; };
+const rgba = (c, a) => `rgb(${c[0]} ${c[1]} ${c[2]} / ${a})`;
+const HAFIF = () => !!window.__sunum?.hafif;
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
@@ -26,6 +31,7 @@ const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.de
 export default async function init(el, ctx) {
   const { gsap } = ctx;
   await ctx.loadCSS('../css/scenes/s02.css');
+  el.classList.toggle('is-lite', HAFIF());
   const urls = ctx.sequence.framesFrom(ctx.asset('seq/gurultu'), 5);
   el.innerHTML = `
     <div class="s02-stage">
@@ -57,15 +63,16 @@ export default async function init(el, ctx) {
   // Buğu katmanı: ilk karenin bulanık hali + soğuk sis + yoğuşma damlacıkları (bir kez üretilir).
   const fog = document.createElement('canvas'); fog.width = W; fog.height = H;
   const f = fog.getContext('2d');
-  f.filter = 'blur(26px)'; f.drawImage(imgs[0], -40, -40, W + 80, H + 80); f.filter = 'none';
-  f.fillStyle = 'rgba(200, 222, 245, 0.42)'; f.fillRect(0, 0, W, H);
+  const cT = rgbOf('--text'), cB2 = rgbOf('--bg-2'), cA = rgbOf('--accent'); const lite = HAFIF();
+  f.filter = lite ? 'none' : 'blur(26px)'; f.drawImage(imgs[0], -40, -40, W + 80, H + 80); f.filter = 'none';
+  f.fillStyle = rgba(cT, 0.42); f.fillRect(0, 0, W, H);
   const vg = f.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, W * 0.7);
-  vg.addColorStop(0, 'rgba(230,237,247,0.10)'); vg.addColorStop(1, 'rgba(18,26,46,0.35)');
+  vg.addColorStop(0, rgba(cT, 0.10)); vg.addColorStop(1, rgba(cB2, 0.35));
   f.fillStyle = vg; f.fillRect(0, 0, W, H);
   let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   for (let i = 0; i < 1400; i++) {
     const x = rnd() * W, y = rnd() * H, r = 0.6 + rnd() * rnd() * 3.2;
-    f.fillStyle = `rgba(240,246,255,${0.10 + rnd() * 0.25})`;
+    f.fillStyle = rgba(cT, 0.10 + rnd() * 0.25);
     f.beginPath(); f.arc(x, y, r, 0, Math.PI * 2); f.fill();
   }
   const work = document.createElement('canvas'); work.width = W; work.height = H;
@@ -83,7 +90,7 @@ export default async function init(el, ctx) {
   }
   const brush = (x, y, rad, alpha) => {
     const gr = w.createRadialGradient(x, y, 0, x, y, rad);
-    gr.addColorStop(0, `rgba(0,0,0,${alpha})`); gr.addColorStop(0.6, `rgba(0,0,0,${alpha * 0.85})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    gr.addColorStop(0, rgba(cT, alpha)); gr.addColorStop(0.6, rgba(cT, alpha * 0.85)); gr.addColorStop(1, rgba(cT, 0));
     w.fillStyle = gr; w.fillRect(x - rad, y - rad, rad * 2, rad * 2);
   };
 
@@ -95,7 +102,7 @@ export default async function init(el, ctx) {
 
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
   const onPointer = (e) => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = -(e.clientY / innerHeight * 2 - 1); };
-  addEventListener('pointermove', onPointer, { passive: true });
+  if (window.__sunum?.fare === true) addEventListener('pointermove', onPointer, { passive: true });
   const st = { p: 0 };
   let last = -1, lastPh = -1, lastDot = -1;
   const render = (time) => {
@@ -122,7 +129,7 @@ export default async function init(el, ctx) {
       if (n > 0 && n < PATH.length) {
         const [hx, hy] = PATH[n - 1];
         const gl = g.createRadialGradient(hx, hy, 0, hx, hy, rad * 1.3);
-        gl.addColorStop(0, 'rgba(124,196,255,0.22)'); gl.addColorStop(1, 'rgba(124,196,255,0)');
+        gl.addColorStop(0, rgba(cA, 0.22)); gl.addColorStop(1, rgba(cA, 0));
         g.fillStyle = gl; g.fillRect(hx - rad * 1.3, hy - rad * 1.3, rad * 2.6, rad * 2.6);
       }
     }
@@ -130,8 +137,8 @@ export default async function init(el, ctx) {
     const ph = p > 0.44 ? 1 : 0;
     if (ph !== lastPh) {
       lastPh = ph;
-      gsap.to(ph ? a : b, { autoAlpha: 0, y: ph ? -28 : 28, filter: 'blur(12px)', duration: 0.55, ease: 'power2.out', overwrite: true });
-      gsap.to(ph ? b : a, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out', overwrite: true });
+      gsap.to(ph ? a : b, { autoAlpha: 0, y: ph ? -28 : 28, filter: HAFIF() ? 'none' : 'blur(12px)', duration: 0.55, ease: 'power2.out', overwrite: true });
+      gsap.to(ph ? b : a, { autoAlpha: 1, y: 0, filter: HAFIF() ? 'none' : 'blur(0px)', duration: 0.8, ease: 'power3.out', overwrite: true });
     }
     const di = Math.round(clar * 4) + (p > 0.02 ? 0 : -1);
     if (di !== lastDot) { lastDot = di; dots.forEach((d, k) => d.classList.toggle('on', k <= di)); }
@@ -141,8 +148,8 @@ export default async function init(el, ctx) {
     frame.style.transform = `perspective(1400px) rotateY(${-18 * tilt + mouse.sx * 4}deg) rotateX(${8 * tilt - mouse.sy * 3}deg) translateZ(${-120 * tilt + 40 * clar}px)`;
   };
 
-  gsap.set(b, { autoAlpha: 0, y: 28, filter: 'blur(12px)' });
-  gsap.set(a, { autoAlpha: 1, y: 0, filter: 'blur(0px)' }); lastPh = 0;
+  gsap.set(b, { autoAlpha: 0, y: 28, filter: HAFIF() ? 'none' : 'blur(12px)' });
+  gsap.set(a, { autoAlpha: 1, y: 0, filter: HAFIF() ? 'none' : 'blur(0px)' }); lastPh = 0;
 
   // Ekran dışında render durur.
   let visible = false, raf = 0;
@@ -160,8 +167,8 @@ export default async function init(el, ctx) {
     p: 1, ease: 'none',
     scrollTrigger: { trigger: el, start: 'top top', end: '+=720%', pin: true, scrub: 1, invalidateOnRefresh: true },
   });
-  const intro = gsap.fromTo(frame, { opacity: 0, filter: 'blur(12px)' }, {
-    opacity: 1, filter: 'blur(0px)', duration: 1.1, ease: 'power3.out',
+  const intro = gsap.fromTo(frame, { opacity: 0, filter: HAFIF() ? 'none' : 'blur(12px)' }, {
+    opacity: 1, filter: HAFIF() ? 'none' : 'blur(0px)', duration: 1.1, ease: 'power3.out',
     scrollTrigger: { trigger: el, start: 'top 75%' },
   });
   const cleanup = () => { cancelAnimationFrame(raf); observer.disconnect(); tween.kill(); intro.kill(); gsap.killTweensOf([a, b]); removeEventListener('pointermove', onPointer); removeEventListener('pagehide', cleanup); };

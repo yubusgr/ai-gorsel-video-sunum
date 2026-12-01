@@ -7,6 +7,8 @@
 //  .30–.56 üst kol + kelime kutuları + ChatGPT sorusu → "ChatGPT 'sıradaki kelime ne?' diye sorarken" (hareket .30–.46, dinlenme .46–.56)
 //  .56–1   alt kol + fener + görsel model sorusu → "bu modeller 'bu karın altında ne var?' diye soruyor" (hareket .56–.84, dinlenme .84–1)
 const NS = 'http://www.w3.org/2000/svg';
+// Palet yardımcıları: renkler token'dan okunur (sabit renk yok)
+const HAFIF = () => !!window.__sunum?.hafif;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 const ss = (t) => t * t * (3 - 2 * t);
@@ -14,6 +16,7 @@ const ss = (t) => t * t * (3 - 2 * t);
 export default async function init(el, ctx) {
   const { gsap } = ctx;
   await ctx.loadCSS('../css/scenes/s04.css');
+  el.classList.toggle('is-lite', HAFIF());
   el.innerHTML = `
     <div class="s04-stage">
       <div class="s04-box">
@@ -25,7 +28,7 @@ export default async function init(el, ctx) {
         <svg class="s04-svg" viewBox="0 0 1600 900" aria-hidden="true">
           <defs>
             <filter id="s04-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
-            <radialGradient id="s04-cloud"><stop offset="0" stop-color="#7CC4FF" stop-opacity=".22"/><stop offset="1" stop-color="#7CC4FF" stop-opacity="0"/></radialGradient>
+            <radialGradient id="s04-cloud"><stop offset="0" style="stop-color: var(--accent)" stop-opacity=".22"/><stop offset="1" style="stop-color: var(--accent)" stop-opacity="0"/></radialGradient>
           </defs>
           <circle class="s04-halo" cx="300" cy="560" r="190" fill="url(#s04-cloud)"/>
           <g class="s04-paths"></g>
@@ -60,7 +63,7 @@ export default async function init(el, ctx) {
   const mk = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
   const paths = {};
   for (const k of ['trunk', 'up', 'down']) {
-    const glow = mk('path', { d: D[k], class: 's04-glow', filter: 'url(#s04-blur)' }, gPaths);
+    const glow = mk('path', HAFIF() ? { d: D[k], class: 's04-glow' } : { d: D[k], class: 's04-glow', filter: 'url(#s04-blur)' }, gPaths);
     const line = mk('path', { d: D[k], class: 's04-line' }, gPaths);
     const len = line.getTotalLength();
     for (const p of [glow, line]) { p.style.strokeDasharray = len; p.style.strokeDashoffset = len; }
@@ -81,7 +84,7 @@ export default async function init(el, ctx) {
   }
 
   const draw = (k, t) => { const P = paths[k]; const off = P.len * (1 - t); P.glow.style.strokeDashoffset = off; P.line.style.strokeDashoffset = off; P.glow.style.opacity = t > 0 ? .55 : 0; };
-  const fade = (n, t) => { n.style.opacity = t; n.style.filter = t < 1 ? `blur(${((1 - t) * 14).toFixed(1)}px)` : 'none'; n.style.transform = `translateY(${((1 - t) * 18).toFixed(1)}px)`; };
+  const fade = (n, t) => { n.style.opacity = t; n.style.filter = t < 1 && !HAFIF() ? `blur(${((1 - t) * 14).toFixed(1)}px)` : 'none'; n.style.transform = `translateY(${((1 - t) * 18).toFixed(1)}px)`; };
 
   function camera(p) {
     let i = 0; while (i < CAM.length - 2 && p > CAM[i + 1][0]) i++;
@@ -101,7 +104,7 @@ export default async function init(el, ctx) {
     fade(qa, ss(seg(p, .38, .46)));
     const ti = ss(seg(p, .62, .78));
     img.style.opacity = ti;
-    img.style.filter = ti < 1 ? `blur(${((1 - ti) * 24).toFixed(1)}px) saturate(${(.3 + .7 * ti).toFixed(2)})` : 'none';
+    img.style.filter = ti < 1 ? `${HAFIF() ? '' : `blur(${((1 - ti) * 24).toFixed(1)}px) `}saturate(${(.3 + .7 * ti).toFixed(2)})` : 'none';
     img.style.transform = `scale(${(1.06 - .06 * ti).toFixed(3)})`;
     img.classList.toggle('is-hot', ti > .95);
     fade(qb, ss(seg(p, .74, .84)));
@@ -123,7 +126,7 @@ export default async function init(el, ctx) {
   }
 
   if (ctx.reduced) { el.classList.add('is-static'); render(1); return; }
-  addEventListener('pointermove', onPointer, { passive: true });
+  if (window.__sunum?.fare === true) addEventListener('pointermove', onPointer, { passive: true });
   const state = { p: 0 };
   render(0);
   // Sürekli canlılık: kaydırma dursa da bulut nefes alır, kamera fareye süzülür (yalnız ekrandayken)

@@ -14,12 +14,16 @@ const PROMPT = '“Gün batımı, deniz feneri”';
 const WORDS = ['Gün', 'batımı', 'deniz', 'feneri'];
 const ANCH = [[-1.2, 0.6, 0.4], [-0.35, 0.9, -0.5], [0.55, -0.6, 0.4], [1.25, -0.25, -0.4]];
 
+// Palet yardımcıları: renkler token'dan okunur (sabit renk yok)
+const tok = (n) => { const style = getComputedStyle(document.documentElement); return style.getPropertyValue(n).trim() || style.color; };
+const HAFIF = () => !!window.__sunum?.hafif;
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 export default async function init(el, ctx) {
   const { gsap } = ctx;
   await ctx.loadCSS('../css/scenes/s03.css');
+  el.classList.toggle('is-lite', HAFIF());
   const fenerUrl = ctx.asset('img/fener.webp');
   el.innerHTML = `
     <div class="s03-stage">
@@ -68,7 +72,7 @@ export default async function init(el, ctx) {
 
   const CAM_Z = 5, FOV = 42;
   const VH = 2 * CAM_Z * Math.tan((FOV / 2) * Math.PI / 180), VW = VH * 1.5; // z=0 düzlemi kutuyu tam kaplar
-  const N = 7200;
+  const N = HAFIF() ? 2000 : 7200;
   const aRand = new Float32Array(N * 3), aClus = new Float32Array(N * 3), aImg = new Float32Array(N * 3);
   const aCol = new Float32Array(N * 3), aSeed = new Float32Array(N), aWord = new Float32Array(N);
   let s = 11; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
@@ -97,12 +101,12 @@ export default async function init(el, ctx) {
 
   const U = {
     uTime: { value: 0 }, uWords: { value: 0 }, uClus: { value: 0 }, uImg: { value: 0 }, uFade: { value: 1 },
-    uPx: { value: 1 }, uAccent: { value: new THREE.Color(0x7cc4ff) },
+    uPx: { value: 1 }, uAccent: { value: new THREE.Color(tok('--accent')) },
   };
   const mat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: `
-      uniform float uTime, uWords, uClus, uImg, uPx;
+      uniform float uTime, uWords, uClus, uImg, uPx; uniform vec3 uAccent;
       attribute vec3 aClus, aImg, aCol; attribute float aSeed, aWord;
       varying vec3 vCol; varying float vA;
       float sm(float x){ x = clamp(x,0.,1.); return x*x*(3.-2.*x); }
@@ -120,7 +124,7 @@ export default async function init(el, ctx) {
         float act = step(aWord, uWords - .5) ; // kelimesi yazılmış kümeler parlar
         float sz = mix(3.2, 5.0 + act*2.0, c) * mix(1., .85, m);
         gl_PointSize = sz * uPx * (5. / -mv.z);
-        vec3 acc = vec3(.486,.769,1.);
+        vec3 acc = uAccent;
         vCol = mix(mix(acc*.55, acc, act*c), aCol*1.1, m);
         vA = mix(.35, .55 + act*.35, c);
         vA = mix(vA, .9, m);
@@ -140,12 +144,12 @@ export default async function init(el, ctx) {
   const lp = new Float32Array(pairs.length * 6);
   pairs.forEach(([i, j], k) => { lp.set(ANCH[i], k * 6); lp.set(ANCH[j], k * 6 + 3); });
   const lgeo = new THREE.BufferGeometry(); lgeo.setAttribute('position', new THREE.BufferAttribute(lp, 3));
-  const lmat = new THREE.LineBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const lmat = new THREE.LineBasicMaterial({ color: new THREE.Color(tok('--accent')), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
   const lines = new THREE.LineSegments(lgeo, lmat);
 
   const canvas = space.querySelector('canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
-  renderer.setClearColor(0x000000, 0);
+  renderer.setClearColor(new THREE.Color(tok('--bg')), 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1.5, 0.1, 50);
   camera.position.z = CAM_Z;
@@ -162,11 +166,11 @@ export default async function init(el, ctx) {
 
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
   const onPointer = (e) => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = -(e.clientY / innerHeight * 2 - 1); };
-  addEventListener('pointermove', onPointer, { passive: true });
+  if (window.__sunum?.fare === true) addEventListener('pointermove', onPointer, { passive: true });
   const st = { p: 0 };
   const v3 = new THREE.Vector3();
   let lastPh = -1, lastTyped = -1;
-  gsap.set(b, { autoAlpha: 0, y: 28, filter: 'blur(12px)' });
+  gsap.set(b, { autoAlpha: 0, y: 28, filter: HAFIF() ? 'none' : 'blur(12px)' });
 
   const render = (time) => {
     const p = st.p;
@@ -200,7 +204,7 @@ export default async function init(el, ctx) {
     renderer.render(scene, camera);
 
     img.style.opacity = reveal;
-    img.style.filter = `blur(${(1 - reveal) * 8}px)`;
+    img.style.filter = HAFIF() ? 'none' : `blur(${(1 - reveal) * 8}px)`;
     space.style.setProperty('--glow', (0.3 + 0.7 * Math.max(clus * (1 - im), reveal)).toFixed(3));
 
     // Kelime etiketleri küme merkezlerine yapışır
@@ -211,14 +215,14 @@ export default async function init(el, ctx) {
       const on = clamp(words - i) * (1 - ss(0.58, 0.66, p));
       t.style.transform = `translate(-50%,-50%) translate(${(v3.x * 0.5 + 0.5) * rect.width}px, ${(-v3.y * 0.5 + 0.5) * rect.height}px) scale(${0.85 + 0.15 * on})`;
       t.style.opacity = on;
-      t.style.filter = `blur(${(1 - on) * 8}px)`;
+      t.style.filter = HAFIF() ? 'none' : `blur(${(1 - on) * 8}px)`;
     });
 
     const ph = p > 0.52 ? 1 : 0;
     if (ph !== lastPh) {
       lastPh = ph;
-      gsap.to(ph ? a : b, { autoAlpha: 0, y: ph ? -28 : 28, filter: 'blur(12px)', duration: 0.55, ease: 'power2.out', overwrite: true });
-      gsap.to(ph ? b : a, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out', overwrite: true });
+      gsap.to(ph ? a : b, { autoAlpha: 0, y: ph ? -28 : 28, filter: HAFIF() ? 'none' : 'blur(12px)', duration: 0.55, ease: 'power2.out', overwrite: true });
+      gsap.to(ph ? b : a, { autoAlpha: 1, y: 0, filter: HAFIF() ? 'none' : 'blur(0px)', duration: 0.8, ease: 'power3.out', overwrite: true });
     }
   };
 

@@ -7,8 +7,8 @@
 #s04 .s04-glow { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; opacity: 0; }
 #s04 .s04-dot { fill: var(--text); }
 #s04 .s04-tok { fill: var(--bg-2); stroke: var(--line); stroke-width: 1.5; transition: fill .5s var(--ease-out), stroke .5s var(--ease-out); }
-#s04 .s04-tok.is-on { fill: rgba(var(--accent-rgb), .22); stroke: var(--accent); }
-#s04 .s04-tok--q.is-on { fill: var(--accent); filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), .8)); }
+#s04 .s04-tok.is-on { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: var(--accent); }
+#s04 .s04-tok--q.is-on { fill: var(--accent); filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 80%, transparent)); }
 #s04 .s04-img { position: absolute; left: 60%; top: 52%; width: 32.5%; aspect-ratio: 3 / 2; border-radius: var(--radius); overflow: hidden;
   opacity: 0; border: 1px solid var(--line); transition: box-shadow .8s var(--ease-out); will-change: filter, opacity, transform; }
 #s04 .s04-img.is-hot { box-shadow: var(--glow-box); }
@@ -20,3 +20,11 @@
 #s04 .s04-cam { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 55%; will-change: transform; }
 #s04 .s04-head { z-index: 2; }
 #s04 .s04-img { transform-origin: 0 50%; }
+
+/* son tur: okunabilirlik (≥20px) + ikincil yazı tonu */
+#s04 .muted { color: var(--text-2, var(--text)); }
+#s04 .eyebrow { font-size: max(20px, var(--fs-eyebrow)); color: var(--text-2, var(--text)); }
+#s04.is-lite .s04-halo, #s04.is-lite .s04-glow { display: none; }
+#s04.is-lite .s04-tok--q.is-on { filter: none; }
+#s04.is-lite .s04-img.is-hot { box-shadow: none; }
+#s04.is-lite .glow { text-shadow: none; }
