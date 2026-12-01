@@ -1,0 +1,27 @@
+/* SAHİBİ: işçi 'tipografi'. v2: masaya dökülen fotoğraflar + çılgınca dönen kadran. */
+.s01__a { position: relative; height: 100vh; height: 100svh; overflow: clip; display: grid; grid-template-rows: auto 1fr;
+  gap: clamp(16px, 3vh, 40px); padding-block: clamp(40px, 8vh, 96px) clamp(24px, 5vh, 64px); }
+.s01__head { text-align: center; }
+.s01__table { position: relative; min-height: 0; perspective: 1400px; transform-style: preserve-3d; }
+.s01__img { position: absolute; left: 50%; top: 50%; margin: 0; height: min(100%, 26vw); width: auto; translate: -50% -50%;
+  will-change: transform; }
+.s01__img img { position: absolute; inset: 0; }
+.s01__b { position: relative; min-height: 100vh; min-height: 100svh; overflow: clip; perspective: 1200px; }
+.s01__dial { position: absolute; left: 50%; top: 50%; width: min(72svh, 78vw, 820px); aspect-ratio: 1; translate: -50% -50%;
+  pointer-events: none; overflow: visible; }
+.s01__dial circle { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.s01__dial .s01__sweep { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), .6)); }
+.s01__dial line { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), .7)); }
+.s01__dial .s01__tick { stroke: var(--muted); stroke-width: 2; filter: none; opacity: .5; }
+.s01__big { position: relative; margin-block: .2em .1em; }
+.s01__to { font-style: italic; display: inline-block; }
+.s01__bp { position: relative; }
+@media (max-width: 720px) { .s01__img { height: min(100%, 48vw); } }
+.s01__b > .wrap { position: relative; z-index: 1; }
+@media (max-height: 800px) {
+  .s01__a { gap: clamp(12px, 2svh, 24px); padding-block: clamp(20px, 4svh, 40px); }
+  .s01__head .lead, .s01__bp .lead { margin-top: .35rem; }
+  .s01__img { height: min(100%, 23vw); }
+  .s01__big { font-size: clamp(2.8rem, min(6.4vw, 10svh), 6rem); }
+}

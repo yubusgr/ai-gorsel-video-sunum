@@ -1,0 +1,14 @@
+/* SAHİBİ: işçi 'tipografi'. S14 — Kapanış. */
+@property --s14-glow { syntax: '<number>'; inherits: false; initial-value: 1; }
+.s14__stage { position: relative; height: 100vh; height: 100svh; overflow: clip; }
+.s14__bg { position: absolute; inset: 0; opacity: .55; }
+.s14__bg img { width: 100%; height: 100%; object-fit: contain; }
+.s14__shade { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 50%, color-mix(in srgb, var(--bg) 55%, transparent), var(--bg) 100%), var(--scrim); }
+.s14__in { position: relative; }
+.s14__title { --s14-glow: 1; position: relative; max-width: 14ch; margin-inline: auto; }
+.s14__title::after { content: attr(data-title); position: absolute; inset: 0; color: transparent;
+  text-shadow: var(--glow-text); opacity: var(--s14-glow); pointer-events: none; }
+.s14__names { letter-spacing: .04em; }
+.s14__fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.s14__in { z-index: 1; }

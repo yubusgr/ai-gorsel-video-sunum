@@ -1,0 +1,22 @@
+/* S4 — tek gürültü bulutu ikiye dallanır. Yalnız tokens. */
+#s04 .s04-stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+#s04 .s04-box { position: relative; width: min(100vw, 177.78svh); aspect-ratio: 16 / 9; }
+#s04 .s04-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#s04 .s04-head { position: absolute; left: 0; right: 0; top: 3%; text-align: center; }
+#s04 .s04-line { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; }
+#s04 .s04-glow { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; opacity: 0; }
+#s04 .s04-dot { fill: var(--text); }
+#s04 .s04-tok { fill: var(--bg-2); stroke: var(--line); stroke-width: 1.5; transition: fill .5s var(--ease-out), stroke .5s var(--ease-out); }
+#s04 .s04-tok.is-on { fill: rgba(var(--accent-rgb), .22); stroke: var(--accent); }
+#s04 .s04-tok--q.is-on { fill: var(--accent); filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), .8)); }
+#s04 .s04-img { position: absolute; left: 60%; top: 52%; width: 32.5%; aspect-ratio: 3 / 2; border-radius: var(--radius); overflow: hidden;
+  opacity: 0; border: 1px solid var(--line); transition: box-shadow .8s var(--ease-out); will-change: filter, opacity, transform; }
+#s04 .s04-img.is-hot { box-shadow: var(--glow-box); }
+#s04 .s04-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#s04 .s04-q { position: absolute; margin: 0; font-size: clamp(1.25rem, 2.3vw, 2.6rem); line-height: 1.15; opacity: 0; white-space: nowrap; }
+#s04 .s04-qa { left: 62.5%; bottom: 66%; }
+#s04 .s04-qb { left: 6%; top: 80%; }
+#s04 .s04-box { perspective: 1400px; }
+#s04 .s04-cam { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 55%; will-change: transform; }
+#s04 .s04-head { z-index: 2; }
+#s04 .s04-img { transform-origin: 0 50%; }
