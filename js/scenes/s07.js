@@ -6,6 +6,7 @@ export default async function init(el, ctx) {
   const { gsap, SplitText, reduced } = ctx;
   await ctx.loadCSS('./scenes/s07.css');
   el.classList.add('s07');
+  if (window.__sunum?.hafif) el.classList.add('is-hafif');
   el.innerHTML = `
     <div class="s07__a">
       <div class="wrap s07__alay">
@@ -44,6 +45,10 @@ export default async function init(el, ctx) {
   const ring = el.querySelector('.s07__ring ellipse');
   if (reduced) { el.classList.add('is-static'); return; }
 
+  const splits = [];
+  const split = (...args) => { const result = SplitText.create(...args); splits.push(result); return result; };
+  const scope = gsap.context(() => {
+
   // Slayt 13 — v2 "olay": el karanlıkta, çok yakından başlar (yalnız parmaklar). Kaydırdıkça kamera geri çekilir,
   // el tümüyle görünür. Sabitlendiği an her şey susar: duraklama boyunca etraf karanlığa gömülür, ışık yalnız
   // parmaklarda kalır (sessizlik). Ardından halka elle çizilir gibi parmakları sarar ve bir kez nabız atar.
@@ -52,7 +57,7 @@ export default async function init(el, ctx) {
   const img = fig.querySelector('img');
   const hush = fig.querySelector('.s07__hush');
   const txt = a.querySelector('.s07__txt');
-  const st = SplitText.create(a.querySelector('.s07__t'), { type: 'words,chars', mask: 'chars' });
+  const st = split(a.querySelector('.s07__t'), { type: 'words,chars', mask: 'chars' });
   gsap.set(ring, { drawSVG: '0%' });
   gsap.set(hush, { opacity: 0 });
   gsap.timeline({ scrollTrigger: { trigger: a, start: 'top top', end: '+=240%', pin: true, scrub: .6 } })
@@ -83,4 +88,6 @@ export default async function init(el, ctx) {
     // "KAHEV çıkıyor" → bozuk örnekler; "azaldı ama bitmedi, önce ellere bakın" → ifadeler.
     .from(b.querySelectorAll('.s07__imgs .media'), { opacity: 0, rotationY: -70, rotationX: 15, z: -200, transformOrigin: '0% 50%', stagger: .15, duration: .5, ease: 'power2.out' })
     .from(b.querySelectorAll('.s07__bp'), { opacity: 0, y: 16, stagger: .15, duration: .3 });
+  }, el);
+  return () => { scope.revert(); splits.forEach((s) => s.revert()); };
 }

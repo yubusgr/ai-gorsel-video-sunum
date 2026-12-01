@@ -49,8 +49,12 @@ export default async function init(el, ctx) {
 
   if (reduced) { el.classList.add('is-static'); return; }
 
+  const splits = [];
+  const split = (...args) => { const result = SplitText.create(...args); splits.push(result); return result; };
+  const scope = gsap.context(() => {
+
   el.querySelectorAll('.s09__split').forEach((h) => {
-    const s = SplitText.create(h, { type: 'chars', mask: 'chars' });
+    const s = split(h, { type: 'chars', mask: 'chars' });
     gsap.from(s.chars, { yPercent: 110, duration: 0.9, ease: 'expo.out', stagger: 0.035,
       scrollTrigger: { trigger: h, start: 'top 85%' } });
   });
@@ -83,4 +87,6 @@ export default async function init(el, ctx) {
     .from(p20.querySelectorAll('.s09__ph')[0], { opacity: 0, y: 14, duration: 0.5 })
     .from(p20.querySelectorAll('.s09__ph')[1], { opacity: 0, y: 14, duration: 0.5 })
     .to({}, { duration: 0.5 });
+  }, el);
+  return () => { scope.revert(); splits.forEach((s) => s.revert()); };
 }

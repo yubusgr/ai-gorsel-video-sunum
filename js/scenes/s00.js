@@ -25,14 +25,19 @@ export default async function init(el, ctx) {
     </div>`;
   if (reduced) { el.classList.add('is-static'); return; }
 
+  const splits = [];
+  const split = (...args) => { const result = SplitText.create(...args); splits.push(result); return result; };
+  let gateClick;
+  const scope = gsap.context(() => {
+
   const stage = el.querySelector('.s00__stage');
   const knock = el.querySelector('.s00__knock');
   const mask = el.querySelector('.s00__mask');
   const img = el.querySelector('.s00__img img');
   const solid = el.querySelector('.s00__solid');
   const sub = el.querySelector('.s00__sub');
-  const letters = SplitText.create(mask, { type: 'chars', mask: 'chars' });
-  const solidSplit = SplitText.create(solid, { type: 'words', mask: 'words' });
+  const letters = split(mask, { type: 'chars', mask: 'chars' });
+  const solidSplit = split(solid, { type: 'words', mask: 'words' });
 
   // Dalış noktası: ekran merkezine en yakın, içi açık harf ("o/ö/e/a/g" gibi).
   const pickOrigin = () => {
@@ -55,7 +60,10 @@ export default async function init(el, ctx) {
     .from(letters.chars, { yPercent: 110, duration: 1.2, stagger: .035, ease: 'expo.out' })
     .to(img, { scale: 1.05, duration: 3, ease: 'power2.out' }, 0);
   const btn = document.getElementById('gate-start');
-  if (btn && document.getElementById('gate')) btn.addEventListener('click', () => intro.play(), { once: true });
+  if (btn && document.getElementById('gate')) {
+    gateClick = () => intro.play();
+    btn.addEventListener('click', gateClick, { once: true });
+  }
   else intro.play();
 
   // Scroll-scrub: harfin içine dalış → görsel ekranı yutar → katı başlık iner → isimler.
@@ -75,4 +83,10 @@ export default async function init(el, ctx) {
     .to(sub, { opacity: 1, duration: .4 }, '-=.2')
     .to({}, { duration: .4 });
   gsap.set(knock, { transformOrigin: pickOrigin() });
+  }, el);
+  return () => {
+    if (gateClick) document.getElementById('gate-start')?.removeEventListener('click', gateClick);
+    scope.revert();
+    splits.forEach((s) => s.revert());
+  };
 }

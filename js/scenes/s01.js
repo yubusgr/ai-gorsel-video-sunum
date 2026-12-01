@@ -15,6 +15,7 @@ export default async function init(el, ctx) {
   const { gsap, SplitText, reduced } = ctx;
   await ctx.loadCSS('./scenes/s01.css');
   el.classList.add('s01');
+  if (window.__sunum?.hafif) el.classList.add('is-hafif');
   const ticks = Array.from({ length: 12 }, (_, i) => {
     const a = (i / 12) * Math.PI * 2, r1 = 92, r2 = 86;
     return `<line class="s01__tick" x1="${100 + r1 * Math.sin(a)}" y1="${100 - r1 * Math.cos(a)}" x2="${100 + r2 * Math.sin(a)}" y2="${100 - r2 * Math.cos(a)}"/>`;
@@ -61,13 +62,17 @@ export default async function init(el, ctx) {
     const place = () => { const L = layout(); figs.forEach((f, i) => gsap.set(f, { x: L[i].x, scale: L[i].s })); };
     place();
     window.addEventListener('resize', place);
-    return;
+    return () => window.removeEventListener('resize', place);
   }
+
+  const splits = [];
+  const split = (...args) => { const result = SplitText.create(...args); splits.push(result); return result; };
+  const scope = gsap.context(() => {
 
   // A: deste → dağılım → düzen
   const a = el.querySelector('.s01__a');
   const head = el.querySelector('.s01__head');
-  const st = SplitText.create(el.querySelector('.s01__t'), { type: 'words', mask: 'words' });
+  const st = split(el.querySelector('.s01__t'), { type: 'words', mask: 'words' });
   const scatter = [{ x: -.3, y: -.02, r: -11 }, { x: .02, y: -.1, r: 6 }, { x: .28, y: 0, r: -4 }];
   gsap.set(figs, { x: 0, y: (i) => 40 - i * 6, rotate: (i) => [-3, 2, -1][i], scale: .7, opacity: 0, zIndex: (i) => 3 - i, rotationX: 62, z: -400, transformPerspective: 1400 });
   gsap.timeline({ scrollTrigger: { trigger: a, start: 'top top', end: '+=200%', pin: true, scrub: .7, invalidateOnRefresh: true } })
@@ -87,8 +92,8 @@ export default async function init(el, ctx) {
   const dial = b.querySelector('.s01__dial');
   const hand = b.querySelector('.s01__hand');
   const sweep = b.querySelector('.s01__sweep');
-  const sf = SplitText.create(b.querySelector('.s01__from'), { type: 'chars' });
-  const sto = SplitText.create(b.querySelector('.s01__to'), { type: 'chars', mask: 'chars' });
+  const sf = split(b.querySelector('.s01__from'), { type: 'chars' });
+  const sto = split(b.querySelector('.s01__to'), { type: 'chars', mask: 'chars' });
   gsap.set(hand, { svgOrigin: '100 100', rotation: 0 });
   gsap.set(sweep, { drawSVG: '0%' });
   gsap.timeline({ scrollTrigger: { trigger: b, start: 'top top', end: '+=180%', pin: true, scrub: .6 } })
@@ -105,4 +110,6 @@ export default async function init(el, ctx) {
     .from(sto.chars, { yPercent: 110, stagger: .03, duration: .4, ease: 'power3.out' }, '<')
     .from(b.querySelectorAll('.s01__bp .lead'), { opacity: 0, y: 16, stagger: .2, duration: .4 })
     .to({}, { duration: .4 });
+  }, el);
+  return () => { scope.revert(); splits.forEach((s) => s.revert()); };
 }

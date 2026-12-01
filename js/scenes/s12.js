@@ -30,11 +30,15 @@ export default async function init(el, ctx) {
 
   if (reduced) { el.classList.add('is-static'); return; }
 
+  const splits = [];
+  const split = (...args) => { const result = SplitText.create(...args); splits.push(result); return result; };
+  const scope = gsap.context(() => {
+
   const stage = el.querySelector('.s12__stage');
   const t1 = el.querySelector('.s12__t1'), t2 = el.querySelector('.s12__t2');
   const bg1 = el.querySelector('.s12__bg1'), bg2 = el.querySelector('.s12__bg2');
-  const s1 = SplitText.create(t1.querySelector('h2'), { type: 'words', mask: 'words' });
-  const s2 = SplitText.create(t2.querySelector('h2'), { type: 'words', mask: 'words' });
+  const s1 = split(t1.querySelector('h2'), { type: 'words', mask: 'words' });
+  const s2 = split(t2.querySelector('h2'), { type: 'words', mask: 'words' });
   gsap.set(t2, { autoAlpha: 0 });
   gsap.set(bg1, { clipPath: 'inset(47% 0% 47% 0%)' });
   gsap.set(bg1.querySelector('img'), { scale: 1.35, rotateX: 28, z: -160, transformPerspective: 1100, transformOrigin: '50% 100%' });
@@ -58,4 +62,6 @@ export default async function init(el, ctx) {
     .from(s2.words, { yPercent: 110, stagger: 0.08, duration: 0.5, ease: 'power3.out' }, '<')
     .from(t2.querySelectorAll('.lead'), { opacity: 0, y: 16, stagger: 0.3, duration: 0.4 })
     .to({}, { duration: 0.4 });
+  }, el);
+  return () => { scope.revert(); splits.forEach((s) => s.revert()); };
 }

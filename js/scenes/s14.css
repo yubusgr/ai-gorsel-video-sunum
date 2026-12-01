@@ -12,3 +12,5 @@
 .s14__names { letter-spacing: .04em; }
 .s14__fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .s14__in { z-index: 1; }
+.is-hafif .s14__title::after { display: none; }
+.s14__names { color: var(--muted); }

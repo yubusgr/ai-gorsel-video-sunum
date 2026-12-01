@@ -12,6 +12,7 @@ export default async function init(el, ctx) {
   const { gsap, SplitText, reduced } = ctx;
   await ctx.loadCSS('./scenes/s08.css');
   el.classList.add('s08');
+  if (window.__sunum?.hafif) el.classList.add('is-hafif');
   el.innerHTML = `
     <div class="s08__p s08__p15 wrap">
       <p class="eyebrow">${EB}</p>
@@ -71,8 +72,12 @@ export default async function init(el, ctx) {
 
   if (reduced) { el.classList.add('is-static'); return; }
 
+  const splits = [];
+  const split = (...args) => { const result = SplitText.create(...args); splits.push(result); return result; };
+  const scope = gsap.context(() => {
+
   el.querySelectorAll('.s08__split').forEach((h) => {
-    const s = SplitText.create(h, { type: 'words', mask: 'words' });
+    const s = split(h, { type: 'words', mask: 'words' });
     gsap.from(s.words, { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.07,
       scrollTrigger: { trigger: h, start: 'top 85%' } });
   });
@@ -118,7 +123,7 @@ export default async function init(el, ctx) {
 
   // ---- 16: prompt harf harf yazılır; her harfte görsel biraz daha açılır ----
   const p16 = el.querySelector('.s08__p16');
-  const q = SplitText.create(p16.querySelector('.s08__quote'), { type: 'chars' });
+  const q = split(p16.querySelector('.s08__quote'), { type: 'chars' });
   const img16 = p16.querySelector('.s08__img16');
   gsap.set(q.chars, { opacity: 0 });
   gsap.set(img16, { clipPath: 'inset(46% 46% 46% 46% round 18px)', rotateY: -28, rotateX: 8, z: -260, transformPerspective: 1400 });
@@ -134,7 +139,7 @@ export default async function init(el, ctx) {
   const p17 = el.querySelector('.s08__p17');
   const long = p17.querySelector('.s08__long');
   const bar = p17.querySelector('.s08__bar');
-  const lc = SplitText.create(p17.querySelector('.s08__cap--l'), { type: 'chars' });
+  const lc = split(p17.querySelector('.s08__cap--l'), { type: 'chars' });
   gsap.set(lc.chars, { opacity: 0 });
   gsap.set(long, { clipPath: 'inset(0 0 0 100%)' });
   gsap.set(bar, { left: '0%' });
@@ -161,4 +166,6 @@ export default async function init(el, ctx) {
     .fromTo(p18.querySelector('.s08__seam'), { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.4, ease: 'power2.out' })
     .to(p18.querySelector('.s08__seam'), { opacity: 0.25, duration: 0.3 })
     .to({}, { duration: 0.4 });
+  }, el);
+  return () => { scope.revert(); splits.forEach((s) => s.revert()); };
 }
