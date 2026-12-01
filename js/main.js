@@ -81,7 +81,7 @@ function stops() {
   const out = [0];
   for (const el of document.querySelectorAll('section[data-scene]')) {
     if (el.hidden) continue;
-    const st = ScrollTrigger.getAll().find((t) => t.pin === el);
+    const st = ScrollTrigger.getAll().find((t) => t.pin && (t.pin === el || el.contains(t.pin)));
     const box = el.parentElement?.classList.contains('pin-spacer') ? el.parentElement : el;
     const start = st ? st.start : box.getBoundingClientRect().top + scrollY;
     out.push(start);
