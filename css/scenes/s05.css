@@ -1,0 +1,17 @@
+/* S5 — tutarlı / tutarsız flipbook. Yalnız tokens. */
+#s05 .s05-stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; display: grid; align-items: center; }
+#s05 .s05-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .14; pointer-events: none; }
+#s05 .s05-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 30%, var(--bg) 85%); }
+#s05 .s05-inner { position: relative; z-index: 1; text-align: center; }
+#s05 .s05-head .lead { margin-top: .6rem; }
+#s05 .s05-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 40px); margin: clamp(16px, 4vh, 44px) auto 0;
+  width: min(100%, calc((100svh - 340px) * 2)); }
+#s05 .s05-pair .media { aspect-ratio: 1 / 1; border: 1px solid var(--line); box-shadow: none;
+  transition: box-shadow .6s var(--ease-out), opacity .6s var(--ease-out), border-color .6s var(--ease-out); }
+#s05 .s05-pair .media canvas, #s05 .s05-pair .media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#s05 .s05-good.is-on { box-shadow: var(--glow-box); border-color: rgba(var(--accent-rgb), .35); }
+#s05 .s05-bad.is-dim { opacity: .55; }
+#s05 .s05-p2 { color: var(--accent); text-shadow: var(--glow-text); }
+#s05.is-static .s05-stage { height: auto; min-height: 100svh; padding-block: var(--gutter); }
+@media (max-width: 860px) { #s05 .s05-pair { grid-template-columns: 1fr; width: min(100%, 520px); } }
