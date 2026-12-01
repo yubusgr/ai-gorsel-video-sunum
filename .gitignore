@@ -1,0 +1,7 @@
+# kaynak tam surumler siteye girmez
+*.mov
+*-tam.mp4
+_cop/
+node_modules/
+.DS_Store
+Thumbs.db

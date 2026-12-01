@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yapay Zekâ ile Görsel ve Video Üretimi</title>
+<meta name="description" content="Yusuf Gürsoy · Salih Emir Parlak · 4 Aralık 2026">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<!-- GSAP 3.13.0 (cdnjs, sabit sürüm; 3.13'ten beri tüm eklentiler ücretsiz) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/DrawSVGPlugin.min.js"></script>
+<!-- Lenis 1.1.13 (opsiyonel yumuşak kaydırma; ?lenis=0 ile kapanır) -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<!-- three yalnız gereken sahnede ctx.loadThree() ile yüklenir -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-locked">
+  <!-- Başla kapısı: tek tık = ses izni (videolar sesli oynayabilsin) -->
+  <div id="gate" class="gate" role="dialog" aria-label="Sunumu başlat">
+    <div class="gate__inner">
+      <h1 class="gate__title">Yapay zekâ ile görsel ve video üretimi</h1>
+      <button id="gate-start" class="btn-glow" type="button">Başla</button>
+    </div>
+  </div>
+
+  <div id="progress" aria-hidden="true"></div>
+  <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" hidden>Ses kapalı</button>
+
+  <main id="main">
+    <section class="scene" id="s00" data-scene="s00" data-owner="tipografi"></section>
+    <section class="scene" id="s01" data-scene="s01" data-owner="tipografi"></section>
+    <section class="scene" id="s02" data-scene="s02" data-owner="anlatim"></section>
+    <section class="scene" id="s03" data-scene="s03" data-owner="anlatim"></section>
+    <section class="scene" id="s04" data-scene="s04" data-owner="anlatim"></section>
+    <section class="scene" id="s05" data-scene="s05" data-owner="anlatim"></section>
+    <section class="scene" id="s06" data-scene="s06" data-owner="video"></section>
+    <section class="scene" id="s07" data-scene="s07" data-owner="tipografi"></section>
+    <section class="scene" id="s08" data-scene="s08" data-owner="tipografi"></section>
+    <section class="scene" id="s09" data-scene="s09" data-owner="tipografi"></section>
+    <section class="scene" id="s10" data-scene="s10" data-owner="video"></section>
+    <section class="scene" id="s11" data-scene="s11" data-owner="video"></section>
+    <section class="scene" id="s12" data-scene="s12" data-owner="tipografi"></section>
+    <section class="scene" id="s13" data-scene="s13" data-owner="video"></section>
+    <section class="scene" id="s14" data-scene="s14" data-owner="tipografi"></section>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
