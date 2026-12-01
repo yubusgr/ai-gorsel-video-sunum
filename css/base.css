@@ -20,7 +20,7 @@ button { font: inherit; color: inherit; }
 
 /* tipografi yardımcıları */
 .eyebrow { font-family: var(--font-mono); font-size: var(--fs-eyebrow); letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
+  text-transform: uppercase; color: var(--faint); margin: 0 0 1rem; }
 .hero, .h1, .h2 { font-family: var(--font-display); font-weight: 400; line-height: var(--lh-tight); margin: 0; letter-spacing: -.01em; }
 .hero { font-size: var(--fs-hero); }
 .h1 { font-size: var(--fs-h1); }
@@ -65,8 +65,15 @@ button { font: inherit; color: inherit; }
 
 /* ses düğmesi */
 .sound-toggle { position: fixed; right: 16px; bottom: 16px; z-index: 60; cursor: pointer; font-family: var(--font-mono); font-size: .8rem;
-  letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: rgba(18, 26, 46, .8);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: rgba(var(--bg2-rgb), .85);
   border: 1px solid var(--line); border-radius: 999px; padding: .55em 1.1em; }
+/* ses reddedildi → küçük "sesi aç" ikonu */
+.sound-unmute { position: fixed; left: 16px; bottom: 16px; z-index: 61; cursor: pointer; display: grid; place-items: center;
+  width: 52px; height: 52px; border-radius: 999px; color: var(--accent); background: rgba(var(--bg2-rgb), .9);
+  border: 1px solid rgba(var(--accent-rgb), .45); box-shadow: var(--glow-soft); }
+.sound-unmute[hidden] { display: none; }
+/* sunum modu (?sunum=1 ya da H tuşu): ilerleme çubuğu + ses düğmesi gizli */
+body.is-sunum #progress, body.is-sunum .sound-toggle { display: none; }
 .sound-toggle[aria-pressed="true"] { color: var(--accent); border-color: rgba(var(--accent-rgb), .4); }
 
 .scene--broken { display: grid; place-items: center; min-height: 60vh; }

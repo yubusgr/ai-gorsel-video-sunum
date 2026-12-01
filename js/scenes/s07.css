@@ -1,0 +1,29 @@
+/* SAHİBİ: işçi 'tipografi'. */
+.s07__a, .s07__b { perspective: 1400px;  position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; }
+.s07__alay, .s07__blay { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center;
+  padding-block: var(--gutter); }
+.s07__hand { margin: 0; aspect-ratio: 1470 / 980; max-height: calc(100svh - 2 * var(--gutter)); width: 100%; justify-self: end; }
+.s07__hand img { position: absolute; inset: 0; transform-origin: 58% 57%; will-change: transform; }
+/* Sessizlik: ışık yalnız parmaklarda kalır. */
+.s07__hush { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(30% 42% at 58% 57%, transparent 55%, var(--scrim) 85%, var(--bg) 100%); }
+.s07__ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.s07__ring ellipse { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; opacity: .95;
+  filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), .7)); }
+.s07__word { white-space: nowrap; font-size: clamp(1.6rem, 3vw, 3.6rem); }
+.s07__txt { position: relative; z-index: 1; }
+.s07__w { display: inline-flex; }
+.s07__w > span { display: inline-block; }
+.s07__arrow { color: var(--muted); margin-inline: .25em; }
+.s07__imgs { display: grid; gap: clamp(12px, 1.6vw, 20px); }
+.s07__imgs .media { margin: 0; width: min(100%, 56.9svh); aspect-ratio: 16 / 9; }
+@media (max-height: 800px) {
+  .s07__alay, .s07__blay { padding-block: clamp(16px, 3svh, 32px); }
+  .s07__txt .lead { margin-top: .35rem; }
+  .s07__word { font-size: clamp(1.6rem, min(2.7vw, 5svh), 3rem); }
+}
+@media (max-width: 860px) {
+  .s07__alay, .s07__blay { grid-template-columns: 1fr; }
+  .s07__word { font-size: clamp(1.8rem, 8vw, 3rem); }
+}
+.s07.is-static .s07__hush { opacity: .55; }

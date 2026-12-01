@@ -1,22 +1,28 @@
 /* SAHİBİ: şef. İşçiler dokunmaz; ihtiyaç olursa şefe iletilir.
-   Palet: Gece mavisi + buz. TURUNCU YASAK (eski #FF7A4D / #d97757 / altın #E8C48A kullanılmaz). */
+   Palet A: Titanyum (Apple). Grafit nötrler + tek soğuk mavi vurgu. TURUNCU YASAK.
+   Kontrast (zemin #0B0C0E): text 18:1, muted 11.3:1, faint 7.3:1, accent 9.2:1 — projektör için ≥7:1. */
 :root {
   color-scheme: dark;
   /* renk */
-  --bg: #0A0F1C;          /* zemin */
-  --bg-2: #121A2E;        /* kutu / kart */
-  --bg-3: #1A2440;        /* kart hover / ince yüzey */
-  --text: #E6EDF7;        /* metin */
-  --muted: #8A97AD;       /* ikincil */
-  --accent: #7CC4FF;      /* vurgu (buz mavisi) */
-  --accent-rgb: 124, 196, 255;
-  --line: rgba(230, 237, 247, 0.10);
-  --scrim: rgba(10, 15, 28, 0.72);   /* görsel üstü karartma */
+  --bg: #0B0C0E;          /* zemin */
+  --bg-rgb: 11, 12, 14;
+  --bg-2: #141518;        /* kutu / kart */
+  --bg2-rgb: 20, 21, 24;
+  --bg-3: #1D1F23;        /* kart hover / yüksek yüzey */
+  --text: #F5F5F7;        /* metin 1 */
+  --muted: #C2C5CC;       /* metin 2 (ikincil) */
+  --faint: #9A9EA7;       /* metin 3 (etiket) */
+  --accent: #7DB4FF;      /* vurgu */
+  --accent-rgb: 125, 180, 255;
+  --line: rgba(255, 255, 255, 0.09);
+  --scrim: rgba(11, 12, 14, 0.72);   /* görsel üstü karartma */
+  --card-grad: linear-gradient(180deg, #1D1F23, #141518);
+  --page-light: radial-gradient(60% 50% at 50% 0%, rgba(var(--accent-rgb), .16), transparent 70%);
 
   /* glow (Apple / Linear tarzı). Yalnız opacity/transform animasyon edilir; blur canlı değişmez. */
-  --glow-text: 0 0 18px rgba(var(--accent-rgb), .35), 0 0 48px rgba(var(--accent-rgb), .18);
+  --glow-text: 0 0 40px rgba(var(--accent-rgb), .30);
   --glow-soft: 0 0 24px rgba(var(--accent-rgb), .18);
-  --glow-box: 0 0 0 1px rgba(var(--accent-rgb), .22), 0 0 40px rgba(var(--accent-rgb), .16), 0 20px 80px rgba(0, 0, 0, .55);
+  --glow-box: 0 0 0 1px rgba(var(--accent-rgb), .14), 0 0 60px rgba(var(--accent-rgb), .12), 0 24px 80px rgba(0, 0, 0, .6);
   --glow-edge: linear-gradient(135deg, rgba(var(--accent-rgb), .55), rgba(var(--accent-rgb), 0) 45%, rgba(var(--accent-rgb), .25));
   --glow-blob: radial-gradient(closest-side, rgba(var(--accent-rgb), .22), rgba(var(--accent-rgb), 0));
 
@@ -28,8 +34,8 @@
   --fs-h1: clamp(2.5rem, 5.4vw, 5.5rem);
   --fs-h2: clamp(2rem, 3.8vw, 3.75rem);
   --fs-lead: clamp(1.25rem, 1.9vw, 1.9rem);
-  --fs-body: clamp(1.05rem, 1.3vw, 1.35rem);
-  --fs-eyebrow: clamp(.8rem, .95vw, 1rem);
+  --fs-body: clamp(1.15rem, 1.35vw, 1.4rem);
+  --fs-eyebrow: clamp(1.15rem, 1.25vw, 1.4rem);  /* projektörde arka sıradan okunsun */
   --fs-giant: clamp(8rem, min(26vw, 48vh), 22rem);  /* dev rakam ("10") */
   --lh-tight: 1.04;
   --tracking-eyebrow: .22em;
