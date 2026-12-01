@@ -21,11 +21,15 @@ export default async function init(el, ctx) {
 
   if (reduced) return;
 
+  const splits = [];
+  const split = (...args) => { const result = SplitText.create(...args); splits.push(result); return result; };
+  const scope = gsap.context(() => {
+
   const stage = el.querySelector('.s14__stage');
   const title = el.querySelector('.s14__title');
   const cv = el.querySelector('.s14__fx');
   const g = cv.getContext('2d');
-  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '124, 196, 255';
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
   let W = 0, H = 0, dpr = 1, P = [];
 
   // Yazının piksellerinden hedef noktalar örnekle
@@ -79,7 +83,7 @@ export default async function init(el, ctx) {
       const lf = gsap.utils.clamp(0, 1, st.fly * 1.4 - p.k * 0.4);
       x += (p.ex - p.tx) * lf; y += (p.ey - p.ty) * lf;
       g.globalAlpha = (0.35 + 0.65 * lg) * (1 - lf);
-      g.fillStyle = `rgb(${accent})`;
+      g.fillStyle = accent;
       const sz = p.r * (lg + (1 - lg) * f);
       g.fillRect(x, y, sz, sz);
     }
@@ -87,7 +91,7 @@ export default async function init(el, ctx) {
   }
 
   // Kelime sarmalayıcıları (SplitText ile) — ölçüm ve yazı açılışı için
-  const s = SplitText.create(title, { type: 'words', wordsClass: 's14__w' });
+  const s = split(title, { type: 'words', wordsClass: 's14__w' });
   gsap.set(s.words, { opacity: 0 });
   gsap.set(title, { '--s14-glow': 0 });
   build();
@@ -102,4 +106,6 @@ export default async function init(el, ctx) {
     .to({}, { duration: 0.3 })
     .to(title, { '--s14-glow': 0, duration: 0.8, ease: 'none' })
     .to(el.querySelector('.s14__bg'), { opacity: 0.3, duration: 0.8, ease: 'none' }, '<');
+  }, el);
+  return () => { scope.revert(); splits.forEach((s) => s.revert()); };
 }
