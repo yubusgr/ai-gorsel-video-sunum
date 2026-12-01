@@ -37,9 +37,11 @@ export default async function init(el, ctx) {
     { x: -120, y: -80, z: -600, r: -14 }, { x: 130, y: -60, z: -400, r: 10 },
     { x: -110, y: 90, z: -300, r: 8 }, { x: 120, y: 80, z: -700, r: -6 },
   ];
+  // Kumanda durağı: pin bölümün kendisinde → main.js data-beats'i okur; durak video tam ekranken düşer.
+  el.dataset.beats = '0.4';
   const tl = gsap.timeline({
     scrollTrigger: {
-      trigger: el.querySelector('.s13__film'), start: 'top top', end: '+=280%', scrub: 0.6, pin: true,
+      trigger: el, start: 'top top', end: '+=280%', scrub: 0.6, pin: true,
       onUpdate: (st) => set(st.progress),
       onLeave: () => set(1), onLeaveBack: () => set(0),
     },

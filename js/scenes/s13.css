@@ -11,3 +11,5 @@
 @media (prefers-reduced-motion: reduce) {
   .s13__photos { display: none; }
 }
+.s13 .eyebrow { font-size: max(20px, var(--fs-eyebrow)); color: var(--muted); }
+.s13__head .h2 { text-shadow: 0 2px 12px var(--bg); }

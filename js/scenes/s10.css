@@ -5,7 +5,7 @@
 .s10__rig { position: relative; width: min(100%, calc(var(--maxw) + 160px), 58vh * 1920 / 692); will-change: transform; }
 .s10__frame { width: 100%; aspect-ratio: 1920 / 692; border-radius: var(--radius); overflow: hidden; box-shadow: var(--glow-box); background: var(--bg-2); }
 .s10__frame video { width: 100%; height: 100%; object-fit: contain; display: block; }
-.s10__tags { display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px; font-family: var(--font-mono); font-size: var(--fs-eyebrow); letter-spacing: var(--tracking-eyebrow); color: var(--muted); text-align: center; }
+.s10__tags { display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px; font-family: var(--font-mono); font-size: max(20px, var(--fs-eyebrow)); letter-spacing: var(--tracking-eyebrow); color: var(--muted); text-align: center; }
 .s10__tags span:last-child { color: var(--accent); }
 .s10__seam { position: absolute; top: -6%; bottom: calc(-6% - 24px); left: 50%; width: 2px; margin-left: -1px; background: var(--accent); box-shadow: var(--glow-soft); transform-origin: 50% 0; pointer-events: none; }
 .s10__wipe { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); perspective: 1400px; }
@@ -13,10 +13,11 @@
 .s10__pane--a { transform-origin: 0% 50%; will-change: transform; }
 .s10__pane--b { z-index: 1; }
 .s10__pane img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.s10__pane::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--scrim) 0%, rgba(10, 15, 28, 0) 55%); pointer-events: none; }
+.s10__pane::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--scrim) 0%, color-mix(in srgb, var(--bg) 0%, transparent) 55%); pointer-events: none; }
 .s10__pane--b { clip-path: inset(0 100% 0 0); }
 .s10__label { position: absolute; z-index: 1; left: var(--gutter); bottom: clamp(24px, 7vh, 80px); }
 .s10__pane--b .s10__label { left: auto; right: var(--gutter); text-align: right; }
 .s10__year { font-family: var(--font-display); font-size: var(--fs-hero); line-height: var(--lh-tight); margin: .1em 0 .15em; color: var(--text); }
 .s10__label .lead { margin: .2em 0 0; }
 .s10__edge { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--accent); box-shadow: var(--glow-soft); z-index: 2; pointer-events: none; }
+.s10 .eyebrow { font-size: max(20px, var(--fs-eyebrow)); color: var(--muted); }

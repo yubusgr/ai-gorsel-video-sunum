@@ -38,9 +38,11 @@ export default async function init(el, ctx) {
     { x: -28, y: 26, z: -650, ry: 22, rx: 12 }, { x: 30, y: 24, z: -380, ry: -30, rx: -10 },
     { x: 0, y: 34, z: -800, ry: 0, rx: 30 },
   ];
+  // Kumanda durağı: pin bölümün kendisinde → main.js data-beats'i okur; durak çerçeve tam ekranken düşer.
+  el.dataset.beats = '0.5';
   const tl = gsap.timeline({
     scrollTrigger: {
-      trigger: el.querySelector('.s11__stage'), start: 'top top', end: '+=260%', scrub: 0.6, pin: true,
+      trigger: el, start: 'top top', end: '+=260%', scrub: 0.6, pin: true,
       onUpdate: (st) => set(st.progress),
       onLeave: () => set(1), onLeaveBack: () => set(0),
     },
