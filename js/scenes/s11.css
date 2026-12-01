@@ -1,0 +1,17 @@
+.s11__stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; background: var(--bg); perspective: 1500px; }
+.s11__head { position: absolute; z-index: 3; top: clamp(24px, 9vh, 110px); left: 0; right: 0; text-align: center; padding: 0 var(--gutter); }
+.s11__head .h2 { margin: .3em 0 0; }
+.s11__deck { position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d; pointer-events: none; }
+.s11__card { position: absolute; width: min(36vw, 62vh * 1920 / 804); aspect-ratio: 1920 / 804; border-radius: var(--radius); overflow: hidden; background: var(--bg-2); box-shadow: var(--glow-box); will-change: transform, opacity; }
+.s11__card img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .55; }
+.s11__frame { position: relative; z-index: 2; width: 100vw; height: 100vh; height: 100svh; overflow: hidden; border-radius: var(--radius-lg); background: var(--bg); box-shadow: var(--glow-box); will-change: transform; transform-origin: 50% 55%; }
+.s11__frame video { width: 100%; height: 100%; object-fit: contain; display: block; background: var(--bg); }
+.s11__bar { position: absolute; left: 0; right: 0; z-index: 4; height: 1px; background: var(--accent); box-shadow: var(--glow-soft); opacity: 0; pointer-events: none; transform: scaleX(0); }
+.s11__bar--t { top: calc(50% - 50vw * 804 / 1920); }
+.s11__bar--b { bottom: calc(50% - 50vw * 804 / 1920); }
+@media (prefers-reduced-motion: reduce) {
+  .s11__stage { height: auto; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: var(--gutter) 0; }
+  .s11__head { position: static; }
+  .s11__deck, .s11__bar { display: none; }
+  .s11__frame { height: auto; aspect-ratio: 1920 / 804; border-radius: 0; }
+}

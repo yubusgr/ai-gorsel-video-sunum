@@ -1,6 +1,7 @@
 // Ortak giriş noktası. SAHİBİ: şef. Sahne işçileri bu dosyaya dokunmaz.
 // Sahne sözleşmesi: js/scenes/sNN.js →
 //   export default async function init(el, ctx) { ... }
+//   (opsiyonel) init bir cleanup fonksiyonu döndürebilir → window.__sceneCleanup[id]
 //   ctx = { gsap, ScrollTrigger, SplitText, lenis, reduced, video, sequence, loadCSS, loadThree, asset }
 import * as video from './lib/video.js';
 import * as sequence from './lib/sequence.js';
@@ -35,13 +36,14 @@ const loadThree = () => (threeP ||= import('three'));
 // Üst ilerleme çubuğu
 gsap.to('#progress', {
   scaleX: 1, ease: 'none',
-  scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 },
+  // end fonksiyon + düşük öncelik: pin-spacer'lar eklendikten SONRA ölçülsün (yoksa çubuk ~%28'de doluyordu)
+  scrollTrigger: { start: 0, end: () => ScrollTrigger.maxScroll(window), scrub: 0.3, refreshPriority: -100, invalidateOnRefresh: true },
 });
 
 // Başla kapısı → ses izni
 const gate = document.getElementById('gate');
 const soundBtn = document.getElementById('sound-toggle');
-document.getElementById('gate-start').addEventListener('click', () => {
+function openGate() {
   video.unlockAudio();
   gate.classList.add('is-hidden');
   document.body.classList.remove('is-locked');
@@ -50,7 +52,8 @@ document.getElementById('gate-start').addEventListener('click', () => {
   lenis?.start();
   ScrollTrigger.refresh();
   setTimeout(() => gate.remove(), 900);
-}, { once: true });
+}
+document.getElementById('gate-start').addEventListener('click', openGate, { once: true });
 function syncSoundBtn() {
   const on = video.isSoundOn();
   soundBtn.setAttribute('aria-pressed', String(on));
@@ -77,12 +80,16 @@ const ctx = { gsap, ScrollTrigger, SplitText, lenis, reduced, video, sequence, l
 // Sahneler paralel yüklenir; biri hata verirse diğerleri çalışır.
 const sections = [...document.querySelectorAll('section[data-scene]')];
 const only = params.get('sahne'); // ?sahne=s06 → yalnız o sahneyi çalıştır (işçi testi)
+if (only) document.getElementById('gate-start').click(); // test modunda kapı otomatik açılır
+// Cleanup kancası: init bir fonksiyon döndürürse window.__sceneCleanup[id] altında saklanır.
+const cleanups = (window.__sceneCleanup = {});
 await Promise.all(sections.map(async (el) => {
   const id = el.dataset.scene;
   if (only && only !== id) { el.hidden = true; return; }
   try {
     const mod = await import(`./scenes/${id}.js`);
-    await mod.default(el, ctx);
+    const c = await mod.default(el, ctx);
+    if (typeof c === 'function') cleanups[id] = c;
   } catch (err) {
     console.error(`[${id}] sahne yüklenemedi:`, err);
     el.classList.add('scene--broken');
