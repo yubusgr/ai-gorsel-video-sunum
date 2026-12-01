@@ -16,9 +16,21 @@
 .s09__papa img { object-fit: contain; }
 .s09__tag { position: absolute; left: 12px; bottom: 12px; display: grid; padding: .35em .55em;
   border-radius: 10px; background: color-mix(in srgb, var(--bg) 62%, transparent); border: 1px solid var(--line);
-  font-family: var(--font-mono); font-size: clamp(.62rem, .72vw, .8rem); letter-spacing: .04em; color: var(--muted); }
+  font-family: var(--font-mono); font-size: clamp(.62rem, .72vw, .8rem); line-height: 1.35; letter-spacing: .04em; color: var(--muted); }
 .s09__tag1 { color: var(--text); }
+.s09__strips { position: absolute; inset: 0; pointer-events: none; }
+.s09__strip { position: absolute; left: 0; right: 0; top: calc(var(--i) * 100% / var(--n)); height: calc(100% / var(--n) + 1px);
+  background-repeat: no-repeat; background-size: 100% calc(var(--n) * 100%);
+  background-position: 0 calc(var(--i) / (var(--n) - 1) * 100%); will-change: transform; }
+.s09:not(.is-static) .s09__card img { opacity: 0; }
+.s09.is-static .s09__strips { display: none; }
+.s09__veil { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), .14), color-mix(in srgb, var(--bg) 30%, transparent) 70%, color-mix(in srgb, var(--bg) 48%, transparent));
+  border-bottom: 1px solid rgba(var(--accent-rgb), .35); }
+.s09.is-static .s09__veil { clip-path: none; }
+.s09__tag { z-index: 1; }
 @media (max-width: 860px) {
   .s09__cards, .s09__in20 { grid-template-columns: 1fr; }
   .s09__papa { max-width: 100%; height: auto; width: 100%; }
 }
+.s09__strips { perspective: 900px; transform-style: preserve-3d; }

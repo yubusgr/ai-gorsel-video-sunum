@@ -1,21 +1,21 @@
-/* SAHİBİ: işçi 'tipografi'. Yalnız tokens. */
+/* SAHİBİ: işçi 'tipografi'. Yalnız tokens. v2: harflerin içinden içeri dalış. */
 .s00 { overflow: clip; }
-.s00__stage { position: relative; min-height: 100vh; min-height: 100svh; overflow: clip; background: var(--bg); }
-.s00__bg { position: absolute; inset: 0; overflow: hidden; will-change: clip-path; }
-.s00__bg img { width: 100%; height: 100%; object-fit: contain; filter: saturate(.8); }
-.s00__bg::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(70% 60% at 50% 50%, var(--scrim), var(--bg) 100%); }
-.s00__blob { left: 50%; top: 50%; translate: -50% -50%; }
-.s00__inner { position: relative; }
-.s00__stack { display: grid; justify-items: center; }
-.s00__title { grid-area: 1 / 1; max-width: 14ch; margin-inline: auto; }
-.s00__solid { text-shadow: var(--glow-text); }
-/* Harf maskesi: görsel yalnız harflerin içinden görünür (oran korunur: cover). */
-.s00__mask { margin-block: 0; color: transparent; background-image: var(--s00-img); background-size: contain;
-  background-position: 50% 40%; -webkit-background-clip: text; background-clip: text; font-style: normal;
-  filter: drop-shadow(0 0 22px rgba(var(--accent-rgb), .28)); transform-origin: 50% 50%; }
-.s00__mask .char { color: transparent; }
-.s00__sub { grid-area: 2 / 1; margin: 2rem 0 0; font-family: var(--font-mono); font-size: var(--fs-eyebrow); letter-spacing: .14em;
-  color: var(--muted); white-space: pre-wrap; }
+.s00__stage { perspective: 1200px; position: relative; height: 100vh; height: 100svh; overflow: clip; background: var(--bg); isolation: isolate; }
+.s00__img { position: absolute; inset: 0; }
+.s00__img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); }
+/* Delik açan katman: siyah zemin + beyaz harf, multiply → görsel yalnız harf içinde görünür. */
+.s00__knock { position: absolute; inset: 0; display: grid; place-items: center; background: #000; mix-blend-mode: multiply;
+  will-change: transform; pointer-events: none; }
+.s00__knock .s00__title { color: #fff; }
+.s00__tint { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(70% 60% at 50% 50%, transparent, var(--scrim) 70%, var(--bg) 100%); }
+.s00__front { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding-inline: var(--gutter); }
+.s00__title { max-width: 14ch; margin-inline: auto; }
+.s00__solid { text-shadow: var(--glow-text); opacity: 0; }
+.s00__sub { margin: 2rem 0 0; font-family: var(--font-mono); font-size: var(--fs-eyebrow); letter-spacing: .14em;
+  color: var(--muted); white-space: pre-wrap; opacity: 0; }
+.s00__glint { position: absolute; left: 50%; top: 50%; width: 70vmax; height: 70vmax; translate: -50% -50%;
+  background: var(--glow-blob); opacity: 0; pointer-events: none; }
 /* reduced-motion: statik, tam görünür */
-.s00.is-static .s00__mask { display: none; }
+.s00.is-static .s00__knock { display: none; }
+.s00.is-static .s00__tint, .s00.is-static .s00__solid, .s00.is-static .s00__sub { opacity: 1; }

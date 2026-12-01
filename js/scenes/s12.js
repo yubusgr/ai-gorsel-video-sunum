@@ -1,4 +1,6 @@
 // SAHİBİ: işçi 'tipografi'. S12 — Gelecek (slayt 26-27). Metinler SPEC.md'den birebir.
+// v2 olay: kadraj bir sinema perdesi gibi ince bir şeritten açılır ve kamera yavaşça geri çekilir;
+// "Biz de denedik"te kampüs görseli sağdan büyüyen bir iris (daire) içinden doğar.
 const EB = '07 · GELECEK';
 
 export default async function init(el, ctx) {
@@ -30,21 +32,28 @@ export default async function init(el, ctx) {
 
   const stage = el.querySelector('.s12__stage');
   const t1 = el.querySelector('.s12__t1'), t2 = el.querySelector('.s12__t2');
+  const bg1 = el.querySelector('.s12__bg1'), bg2 = el.querySelector('.s12__bg2');
   const s1 = SplitText.create(t1.querySelector('h2'), { type: 'words', mask: 'words' });
   const s2 = SplitText.create(t2.querySelector('h2'), { type: 'words', mask: 'words' });
   gsap.set(t2, { autoAlpha: 0 });
-  gsap.set(el.querySelector('.s12__bg2'), { autoAlpha: 0 });
+  gsap.set(bg1, { clipPath: 'inset(47% 0% 47% 0%)' });
+  gsap.set(bg1.querySelector('img'), { scale: 1.35, rotateX: 28, z: -160, transformPerspective: 1100, transformOrigin: '50% 100%' });
+  gsap.set(bg2, { clipPath: 'circle(0% at 72% 50%)' });
 
-  gsap.timeline({ scrollTrigger: { trigger: stage, start: 'top top', end: '+=220%', pin: true, scrub: 0.6 } })
-    .fromTo(el.querySelector('.s12__bg1 img'), { opacity: .7 }, { opacity: 1, ease: 'none', duration: 2.4 }, 0)
-    .from(t1.querySelector('.eyebrow'), { opacity: 0, duration: 0.2 }, 0)
-    .from(s1.words, { yPercent: 110, stagger: 0.08, duration: 0.5, ease: 'power3.out' }, 0.1)
-    .from(t1.querySelectorAll('.lead'), { opacity: 0, y: 16, stagger: 0.25, duration: 0.4 })
+  gsap.timeline({ scrollTrigger: { trigger: stage, start: 'top top', end: '+=250%', pin: true, scrub: 0.7 } })
+    // perde açılır + kamera geri çekilir
+    .to(bg1, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power2.inOut' }, 0)
+    .to(bg1.querySelector('img'), { scale: 1, rotateX: 0, z: 0, duration: 2.6, ease: 'none' }, 0)
+    .from(t1.querySelector('.eyebrow'), { opacity: 0, duration: 0.2 }, 0.3)
+    .from(s1.words, { yPercent: 110, stagger: 0.08, duration: 0.5, ease: 'power3.out' }, 0.5)
+    .from(t1.querySelectorAll('.lead'), { opacity: 0, y: 16, stagger: 0.3, duration: 0.4 }, 1.3)
     .to({}, { duration: 0.5 })
+    // iris: kampüs görseli sağdan doğar, ilk metin geri çekilir
     .to(t1, { autoAlpha: 0, y: -24, duration: 0.4 })
-    .to(el.querySelector('.s12__bg2'), { autoAlpha: 1, duration: 0.6 }, '<')
-    .to(t2, { autoAlpha: 1, duration: 0.1 }, '<0.3')
+    .to(bg2, { clipPath: 'circle(85% at 72% 50%)', duration: 1.4, ease: 'power2.in' }, '<')
+    .fromTo(bg2.querySelector('img'), { scale: 1.25, rotateY: -14, transformPerspective: 1200 }, { scale: 1, rotateY: 0, duration: 1.8, ease: 'power1.out' }, '<')
+    .to(t2, { autoAlpha: 1, duration: 0.1 }, '<0.6')
     .from(s2.words, { yPercent: 110, stagger: 0.08, duration: 0.5, ease: 'power3.out' }, '<')
-    .from(t2.querySelectorAll('.lead'), { opacity: 0, y: 16, stagger: 0.25, duration: 0.4 })
+    .from(t2.querySelectorAll('.lead'), { opacity: 0, y: 16, stagger: 0.3, duration: 0.4 })
     .to({}, { duration: 0.4 });
 }
