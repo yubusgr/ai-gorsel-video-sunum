@@ -1,0 +1,15 @@
+/* SAHİBİ: işçi 'tipografi'. S12 — Gelecek. Cover + soldan karartma, metin solda. */
+.s12__stage { position: relative; height: 100vh; height: 100svh; overflow: clip; display: grid; align-items: center; }
+.s12__bg { position: absolute; inset: 0; }
+.s12__bg img { width: 100%; height: 100%; object-fit: contain; transform-origin: 70% 50%; }
+.s12__shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 86%, transparent) 32%, color-mix(in srgb, var(--bg) 35%, transparent) 62%, color-mix(in srgb, var(--bg) 15%, transparent) 100%),
+              linear-gradient(0deg, var(--bg) 0%, transparent 22%); }
+.s12__txts { position: relative; display: grid; }
+.s12__t { grid-area: 1 / 1; max-width: min(100%, 36ch); }
+.s12__t .h1 { max-width: 14ch; }
+.s12.is-static .s12__stage { height: auto; min-height: 200svh; }
+.s12.is-static .s12__bg1 { bottom: 50%; }
+.s12.is-static .s12__bg2 { top: 50%; }
+.s12.is-static .s12__txts { padding-block: var(--gutter); }
+.s12.is-static .s12__t { grid-area: auto; min-height: 100svh; display: grid; align-content: center; }
