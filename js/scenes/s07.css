@@ -14,7 +14,7 @@
 .s07__txt { position: relative; z-index: 1; }
 .s07__w { display: inline-flex; }
 .s07__w > span { display: inline-block; }
-.s07__arrow { color: var(--text-2, var(--muted)); margin-inline: .25em; }
+.s07__arrow { color: var(--muted); margin-inline: .25em; }
 .s07__imgs { display: grid; gap: clamp(12px, 1.6vw, 20px); }
 .s07__imgs .media { margin: 0; width: min(100%, 56.9svh); aspect-ratio: 16 / 9; }
 @media (max-height: 800px) {

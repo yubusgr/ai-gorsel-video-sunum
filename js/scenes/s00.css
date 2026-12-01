@@ -13,7 +13,7 @@
 .s00__title { max-width: 14ch; margin-inline: auto; }
 .s00__solid { text-shadow: var(--glow-text); opacity: 0; }
 .s00__sub { margin: 2rem 0 0; font-family: var(--font-mono); font-size: max(1.25rem, var(--fs-eyebrow)); letter-spacing: .14em;
-  color: var(--text-2, var(--muted)); white-space: pre-wrap; opacity: 0; }
+  color: var(--muted); white-space: pre-wrap; opacity: 0; }
 .s00__glint { position: absolute; left: 50%; top: 50%; width: 70vmax; height: 70vmax; translate: -50% -50%;
   background: var(--glow-blob); opacity: 0; pointer-events: none; }
 /* reduced-motion: statik, tam görünür */
