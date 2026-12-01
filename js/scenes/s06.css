@@ -1,0 +1,12 @@
+.s06__stage { height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(12px, 2.5vh, 28px); padding: var(--gutter); overflow: hidden; }
+.s06__head { text-align: center; }
+.s06__head .h2 { margin: .3em 0 0; }
+.s06__frame { height: min(62vh, 78vw); aspect-ratio: 1 / 1; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--glow-box); background: var(--bg-2); will-change: transform; }
+.s06__frame video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.s06__meme { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: hidden; }
+.s06__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.s06__scrim { position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0%, var(--scrim) 45%, rgba(10, 15, 28, .25) 100%); }
+.s06__copy { position: relative; }
+.s06__copy .lead { margin: .4em 0 0; }
+.s06__uc { min-height: 100vh; min-height: 100svh; text-align: center; }
+.s06__giant { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-hero); line-height: var(--lh-tight); margin: .2em 0 .3em; color: var(--text); }
