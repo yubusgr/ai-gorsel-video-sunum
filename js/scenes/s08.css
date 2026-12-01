@@ -1,0 +1,39 @@
+/* SAHİBİ: işçi 'tipografi'. Logo yok; tipografik isim kartları. */
+@property --s08-on { syntax: '<number>'; inherits: false; initial-value: 0; }
+.s08__p { position: relative; min-height: 100vh; min-height: 100svh; }
+.s08__p15 { display: grid; align-content: center; justify-items: center; text-align: center; gap: clamp(16px, 3vh, 36px);
+  padding-block: var(--gutter); }
+.s08__groups { display: grid; gap: clamp(16px, 3vh, 32px); width: 100%; }
+.s08__gname { margin: 0 0 .6rem; color: var(--accent); }
+.s08__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 24px); }
+.s08__card { --s08-on: 0; font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1.1;
+  padding-block: clamp(14px, 2.6vh, 30px);
+  border-color: rgba(var(--accent-rgb), calc(.12 + .5 * var(--s08-on)));
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), calc(.08 + .3 * var(--s08-on))),
+              0 0 calc(10px + 40px * var(--s08-on)) rgba(var(--accent-rgb), calc(.08 + .25 * var(--s08-on))); }
+.s08__soft { color: var(--muted); font-family: var(--font-body); font-size: var(--fs-body); font-weight: 300; white-space: nowrap; }
+.s08__note { margin: 0; font-family: var(--font-mono); font-size: var(--fs-eyebrow); letter-spacing: .14em; text-transform: uppercase; }
+
+.s08__p16 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.s08__quote { font-family: var(--font-display); font-style: italic; color: var(--accent); }
+.s08__img16 { margin: 0; aspect-ratio: 1536 / 1024; max-height: calc(100svh - 2 * var(--gutter)); }
+
+.s08__p17 { display: grid; align-items: center; }
+.s08__in17 { display: grid; gap: clamp(12px, 2.4vh, 28px); padding-block: var(--gutter); }
+.s08__h17 { text-align: center; }
+.s08__h17 .lead { margin-top: .4rem; }
+.s08__cmp { display: grid; gap: .8rem; justify-items: center; }
+.s08__cmpbox { margin: 0; aspect-ratio: 16 / 9; height: min(54svh, 52vw); max-width: 100%; }
+.s08__cmpbox img { position: absolute; inset: 0; }
+.s08__bar { position: absolute; top: 0; bottom: 0; width: 2px; translate: -1px 0; background: var(--accent); box-shadow: var(--glow-soft); }
+.s08__caps { width: min(100%, 90ch); text-align: center; }
+.s08__cap { margin: 0; font-family: var(--font-mono); font-size: var(--fs-eyebrow); letter-spacing: .04em; color: var(--text); }
+.s08__cap--l { color: var(--accent); margin-top: .4rem; }
+.s08__big { font-size: clamp(3rem, 8vw, 8.5rem); }
+.s08__l2 { font-style: italic; }
+.s08.is-static .s08__long { clip-path: inset(0 0 0 50%); }
+.s08.is-static .s08__bar { left: 50%; }
+@media (max-width: 860px) {
+  .s08__cards { grid-template-columns: 1fr; }
+  .s08__p16 { grid-template-columns: 1fr; padding-block: var(--gutter); }
+}

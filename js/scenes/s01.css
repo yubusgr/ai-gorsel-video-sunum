@@ -1,0 +1,10 @@
+/* SAHİBİ: işçi 'tipografi'. */
+.s01__a { padding-block: clamp(64px, 12vh, 140px); display: grid; gap: clamp(32px, 6vh, 72px); }
+.s01__head { text-align: center; }
+.s01__grid { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: clamp(12px, 2vw, 28px); align-items: center; }
+.s01__img { margin: 0; }
+.s01__img--1 { margin-top: 12vh; }
+.s01__b { position: relative; overflow: clip; }
+.s01__big { margin-block: .2em .1em; }
+.s01__to { font-style: italic; display: inline-block; }
+@media (max-width: 720px) { .s01__grid { grid-template-columns: 1fr; } .s01__img--1 { margin-top: 0; } }

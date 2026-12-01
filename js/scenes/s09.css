@@ -1,0 +1,24 @@
+/* SAHİBİ: işçi 'tipografi'. S9 — Sınırlar. Damga/çarpı/kırmızı yok; etiket saygılı ve küçük. */
+.s09__p { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; overflow: clip; }
+.s09__in19 { display: grid; gap: clamp(16px, 3vh, 36px); padding-block: var(--gutter); }
+.s09__head { text-align: center; }
+.s09__cards { display: grid; grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); gap: clamp(16px, 2.4vw, 36px);
+  align-items: end; perspective: 1400px; }
+.s09__card { margin: 0; display: grid; gap: .7rem; justify-items: center; }
+.s09__card .media { width: 100%; max-height: 56svh; transform-origin: 50% 50%; backface-visibility: hidden; }
+.s09__m1 { aspect-ratio: 1672 / 941; }
+.s09__m2 { aspect-ratio: 1 / 1; width: auto !important; height: min(56svh, 100%); max-width: 100%; }
+.s09__cap { font-family: var(--font-mono); font-size: var(--fs-eyebrow); letter-spacing: .08em; color: var(--muted); text-align: center; }
+
+.s09__in20 { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 4vw, 72px);
+  align-items: center; padding-block: var(--gutter); }
+.s09__papa { margin: 0; aspect-ratio: 1080 / 1323; height: calc(100svh - 2 * var(--gutter)); max-height: 82svh; max-width: 42vw; }
+.s09__papa img { object-fit: contain; }
+.s09__tag { position: absolute; left: 12px; bottom: 12px; display: grid; padding: .35em .55em;
+  border-radius: 10px; background: color-mix(in srgb, var(--bg) 62%, transparent); border: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: clamp(.62rem, .72vw, .8rem); letter-spacing: .04em; color: var(--muted); }
+.s09__tag1 { color: var(--text); }
+@media (max-width: 860px) {
+  .s09__cards, .s09__in20 { grid-template-columns: 1fr; }
+  .s09__papa { max-width: 100%; height: auto; width: 100%; }
+}

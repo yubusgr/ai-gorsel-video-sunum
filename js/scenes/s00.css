@@ -1,0 +1,21 @@
+/* SAHİBİ: işçi 'tipografi'. Yalnız tokens. */
+.s00 { overflow: clip; }
+.s00__stage { position: relative; min-height: 100vh; min-height: 100svh; overflow: clip; background: var(--bg); }
+.s00__bg { position: absolute; inset: 0; overflow: hidden; will-change: clip-path; }
+.s00__bg img { width: 100%; height: 100%; object-fit: contain; filter: saturate(.8); }
+.s00__bg::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 50%, var(--scrim), var(--bg) 100%); }
+.s00__blob { left: 50%; top: 50%; translate: -50% -50%; }
+.s00__inner { position: relative; }
+.s00__stack { display: grid; justify-items: center; }
+.s00__title { grid-area: 1 / 1; max-width: 14ch; margin-inline: auto; }
+.s00__solid { text-shadow: var(--glow-text); }
+/* Harf maskesi: görsel yalnız harflerin içinden görünür (oran korunur: cover). */
+.s00__mask { margin-block: 0; color: transparent; background-image: var(--s00-img); background-size: contain;
+  background-position: 50% 40%; -webkit-background-clip: text; background-clip: text; font-style: normal;
+  filter: drop-shadow(0 0 22px rgba(var(--accent-rgb), .28)); transform-origin: 50% 50%; }
+.s00__mask .char { color: transparent; }
+.s00__sub { grid-area: 2 / 1; margin: 2rem 0 0; font-family: var(--font-mono); font-size: var(--fs-eyebrow); letter-spacing: .14em;
+  color: var(--muted); white-space: pre-wrap; }
+/* reduced-motion: statik, tam görünür */
+.s00.is-static .s00__mask { display: none; }
