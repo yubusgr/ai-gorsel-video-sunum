@@ -15,4 +15,4 @@
   .s11__deck, .s11__bar { display: none; }
   .s11__frame { height: auto; aspect-ratio: 1920 / 804; border-radius: 0; }
 }
-.s11 .eyebrow { font-size: max(20px, var(--fs-eyebrow)); color: var(--text-2, var(--text)); }
+.s11 .eyebrow { font-size: max(20px, var(--fs-eyebrow)); color: var(--muted); }
