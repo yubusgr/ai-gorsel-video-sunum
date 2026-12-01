@@ -1,5 +1,5 @@
 .s11__stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; background: var(--bg); perspective: 1500px; }
-.s11__head { position: absolute; z-index: 3; top: clamp(24px, 9vh, 110px); left: 0; right: 0; text-align: center; padding: 0 var(--gutter); }
+.s11__head { position: absolute; z-index: 3; top: clamp(24px, 9vh, 110px); left: 0; right: 0; text-align: center; padding: 16px var(--gutter) 28px; background: linear-gradient(180deg, var(--scrim) 0%, color-mix(in srgb, var(--bg) 0%, transparent) 100%); text-shadow: 0 2px 12px var(--bg); }
 .s11__head .h2 { margin: .3em 0 0; }
 .s11__deck { position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d; pointer-events: none; }
 .s11__card { position: absolute; width: min(36vw, 62vh * 1920 / 804); aspect-ratio: 1920 / 804; border-radius: var(--radius); overflow: hidden; background: var(--bg-2); box-shadow: var(--glow-box); will-change: transform, opacity; }
@@ -15,3 +15,4 @@
   .s11__deck, .s11__bar { display: none; }
   .s11__frame { height: auto; aspect-ratio: 1920 / 804; border-radius: 0; }
 }
+.s11 .eyebrow { font-size: max(20px, var(--fs-eyebrow)); color: var(--text-2, var(--text)); }
