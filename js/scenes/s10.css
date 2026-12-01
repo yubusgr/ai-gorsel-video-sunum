@@ -4,7 +4,8 @@
 .s10__frame { width: min(100%, calc(var(--maxw) + 160px), 62vh * 1920 / 692); aspect-ratio: 1920 / 692; border-radius: var(--radius); overflow: hidden; box-shadow: var(--glow-box); background: var(--bg-2); }
 .s10__frame video { width: 100%; height: 100%; object-fit: contain; display: block; }
 .s10__wipe { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
-.s10__pane { position: absolute; inset: 0; }
+.s10__pane { position: absolute; inset: 0; isolation: isolate; z-index: 0; }
+.s10__pane--b { z-index: 1; }
 .s10__pane img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .s10__pane::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--scrim) 0%, rgba(10, 15, 28, 0) 55%); pointer-events: none; }
 .s10__pane--b { clip-path: inset(0 100% 0 0); }
