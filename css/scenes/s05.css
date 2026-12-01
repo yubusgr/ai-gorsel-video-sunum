@@ -1,17 +1,32 @@
-/* S5 — tutarlı / tutarsız flipbook. Yalnız tokens. */
-#s05 .s05-stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; display: grid; align-items: center; }
-#s05 .s05-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .14; pointer-events: none; }
-#s05 .s05-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 30%, var(--bg) 85%); }
-#s05 .s05-inner { position: relative; z-index: 1; text-align: center; }
-#s05 .s05-head .lead { margin-top: .6rem; }
-#s05 .s05-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 40px); margin: clamp(16px, 4vh, 44px) auto 0;
-  width: min(100%, calc((100svh - 340px) * 2)); }
-#s05 .s05-pair .media { aspect-ratio: 1 / 1; border: 1px solid var(--line); box-shadow: none;
-  transition: box-shadow .6s var(--ease-out), opacity .6s var(--ease-out), border-color .6s var(--ease-out); }
-#s05 .s05-pair .media canvas, #s05 .s05-pair .media img { display: block; width: 100%; height: 100%; object-fit: contain; }
-#s05 .s05-good.is-on { box-shadow: var(--glow-box); border-color: rgba(var(--accent-rgb), .35); }
-#s05 .s05-bad.is-dim { opacity: .55; }
-#s05 .s05-p2 { color: var(--accent); text-shadow: var(--glow-text); }
-#s05.is-static .s05-stage { height: auto; min-height: 100svh; padding-block: var(--gutter); }
-@media (max-width: 860px) { #s05 .s05-pair { grid-template-columns: 1fr; width: min(100%, 520px); } }
+/* S5 — 3B eğik film şeritleri akar. Yalnız tokens. */
+#s05 .s05-stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+#s05 .s05-glow { position: absolute; left: 50%; top: 58%; width: 70vw; height: 60vh; transform: translate(-50%, -50%);
+  background: var(--glow-blob); pointer-events: none; }
+#s05 .s05-head { position: absolute; left: 0; right: 0; top: 5svh; text-align: center; z-index: 3; padding-inline: var(--gutter); }
+#s05 .s05-p1 { margin-top: .5rem; transition: color .6s var(--ease-out), text-shadow .6s var(--ease-out); }
+#s05 .s05-p1.is-hot { color: var(--accent); text-shadow: var(--glow-text); }
+#s05 .s05-world { position: absolute; inset: 0; top: 14svh; perspective: 1200px; perspective-origin: 50% 40%; }
+#s05 .s05-rig { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 4.5svh, 48px);
+  transform-style: preserve-3d; will-change: transform; padding-top: 6svh; }
+#s05 .s05-strip { position: relative; height: calc(var(--f) + 28px); --f: min(22svh, 15vw, 230px);
+  background: var(--bg-2); border-block: 1px solid var(--line); will-change: filter;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+/* delik sırası */
+#s05 .s05-strip::before, #s05 .s05-strip::after { content: ""; position: absolute; left: 0; right: 0; height: 6px;
+  background: repeating-linear-gradient(90deg, rgba(var(--accent-rgb), .25) 0 8px, transparent 8px 22px); }
+#s05 .s05-strip::before { top: 4px; } #s05 .s05-strip::after { bottom: 4px; }
+#s05 .s05-track { position: absolute; left: 0; top: 14px; display: flex; gap: 14px; will-change: transform; }
+#s05 .s05-f { position: relative; width: var(--f); height: var(--f); flex: none; border-radius: 6px; overflow: hidden;
+  border: 1px solid var(--line); transition: box-shadow .5s var(--ease-out), border-color .5s var(--ease-out); }
+#s05 .s05-f img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#s05 .s05-f.is-hot { border-color: rgba(var(--accent-rgb), .6); box-shadow: var(--glow-box); }
+#s05 .s05-bad .s05-f.is-hot { border-color: var(--line); box-shadow: 0 20px 60px rgba(0, 0, 0, .55); }
+#s05 .s05-p2 { position: absolute; left: 0; right: 0; top: 50%; margin: -0.6em 0 0; text-align: center; z-index: 4; opacity: 0;
+  font-family: var(--font-display); font-size: var(--fs-h1); line-height: var(--lh-tight); color: var(--text);
+  text-shadow: var(--glow-text), 0 0 40px var(--bg), 0 0 80px var(--bg); padding-inline: var(--gutter); }
+#s05.is-static .s05-head { opacity: 1; }
+#s05.is-static .s05-world { top: 24svh; }
+#s05.is-static .s05-rig { transform: none; opacity: 1; }
+#s05.is-static .s05-strip { filter: none; }
+#s05.is-static .s05-track { transform: translateX(0); }
+#s05.is-static .s05-p2 { top: auto; bottom: 5svh; margin: 0; opacity: 1; font-size: var(--fs-h2); }

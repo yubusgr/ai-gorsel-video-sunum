@@ -15,3 +15,7 @@
 @media (max-width: 860px) {
   #s02 .s02-grid { grid-template-columns: 1fr; }
 }
+/* v2: buğu silme — glow netleştikçe artar */
+#s02 .s02-frame { --glow: .35; box-shadow: 0 0 0 1px rgba(var(--accent-rgb), calc(.12 + .2 * var(--glow))), 0 0 calc(80px * var(--glow)) rgba(var(--accent-rgb), calc(.22 * var(--glow))), 0 20px 80px rgba(0, 0, 0, .55); }
+#s02 .s02-text { will-change: transform, opacity, filter; }
+#s02 .s02-text .h1 { font-size: clamp(2.6rem, 5.6vw, 6rem); }
