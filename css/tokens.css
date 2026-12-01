@@ -11,6 +11,7 @@
   --bg-3: #1D1F23;        /* kart hover / yüksek yüzey */
   --text: #F5F5F7;        /* metin 1 */
   --muted: #C2C5CC;       /* metin 2 (ikincil) */
+  --text-2: var(--muted);
   --faint: #9A9EA7;       /* metin 3 (etiket) */
   --accent: #7DB4FF;      /* vurgu */
   --accent-rgb: 125, 180, 255;
