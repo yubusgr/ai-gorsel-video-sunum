@@ -1,3 +1,12 @@
+// BEAT TABLOSU (st.p → konuşma Rev6 §2, ilk iki paragraf, ~40 sn; pin +=720%):
+//  0.00–0.06  dinlenme: buğulu cam, "Önce gürültü"            ← "Duştan çıktınız, ayna buğulanmış"
+//  0.06–0.30  el buğuyu siler, gürültü görünür                  ← "Elinizle sildikçe… tek hamlede değil"
+//  0.30–0.42  dinlenme: karlı ekran sabit                        ← "Yapay zekâ da… karlı ekran… gürültü"
+//  0.42–0.48  metin B'ye geçer (eşik 0.44, geçiş 0.55 sn)         ← "Her adımda bir kısmını siliyor"
+//  0.48–0.56  leke (dinlenme →0.62)                              ← "Önce bir leke çıkıyor"
+//  0.62–0.70  şekil (dinlenme →0.74)                             ← "sonra şekil"
+//  0.74–0.82  detay (dinlenme →0.86)                             ← "en son detaylar"
+//  0.86–0.92  fener netleşir; 0.92–1 dinlenme                    ← "Milyonlarca resme bakarak öğrenmiş"
 // SAHİBİ: işçi 'anlatim'. S2 — Gürültü (slayt 4-5). Metinler SPEC.md'den birebir.
 // OLAY: buğulu cam → kaydırdıkça bir el buğuyu siliyor (canvas maske), altındaki
 // gürültü adım adım fenere netleşiyor. Scroll yalnız `st.p`'yi tweenler; rAF onu okur.
@@ -91,8 +100,9 @@ export default async function init(el, ctx) {
   let last = -1, lastPh = -1, lastDot = -1;
   const render = (time) => {
     const p = st.p;
-    const wipe = ss(0.04, 0.5, p);            // buğu silinme
-    const clar = ss(0.38, 0.96, p);           // gürültü → fener
+    const wipe = ss(0.06, 0.30, p);           // buğu silinme
+    const q = ss(0.48, 0.56, p) + ss(0.62, 0.70, p) + ss(0.74, 0.82, p) + ss(0.86, 0.92, p); // basamaklı netleşme
+    const clar = q / 4;                       // gürültü → fener
     // Netleşirken nefes alan hafif yakınlaşma
     const zoom = 1.06 - 0.06 * clar;
     g.setTransform(zoom, 0, 0, zoom, (W - W * zoom) / 2, (H - H * zoom) / 2);
@@ -117,7 +127,7 @@ export default async function init(el, ctx) {
       }
     }
     // Metin fazı + adım göstergesi
-    const ph = p > 0.46 ? 1 : 0;
+    const ph = p > 0.44 ? 1 : 0;
     if (ph !== lastPh) {
       lastPh = ph;
       gsap.to(ph ? a : b, { autoAlpha: 0, y: ph ? -28 : 28, filter: 'blur(12px)', duration: 0.55, ease: 'power2.out', overwrite: true });
@@ -127,7 +137,7 @@ export default async function init(el, ctx) {
     if (di !== lastDot) { lastDot = di; dots.forEach((d, k) => d.classList.toggle('on', k <= di)); }
     frame.style.setProperty('--glow', (0.35 + 0.65 * clar).toFixed(3));
     // 3B: cam yatık başlar, silindikçe izleyiciye döner; netleşirken öne gelir
-    const tilt = 1 - ss(0, 0.6, p);
+    const tilt = 1 - ss(0, 0.32, p);
     frame.style.transform = `perspective(1400px) rotateY(${-18 * tilt + mouse.sx * 4}deg) rotateX(${8 * tilt - mouse.sy * 3}deg) translateZ(${-120 * tilt + 40 * clar}px)`;
   };
 
@@ -148,7 +158,7 @@ export default async function init(el, ctx) {
 
   const tween = gsap.to(st, {
     p: 1, ease: 'none',
-    scrollTrigger: { trigger: el, start: 'top top', end: '+=450%', pin: true, scrub: 1, invalidateOnRefresh: true },
+    scrollTrigger: { trigger: el, start: 'top top', end: '+=720%', pin: true, scrub: 1, invalidateOnRefresh: true },
   });
   const intro = gsap.fromTo(frame, { opacity: 0, filter: 'blur(12px)' }, {
     opacity: 1, filter: 'blur(0px)', duration: 1.1, ease: 'power3.out',

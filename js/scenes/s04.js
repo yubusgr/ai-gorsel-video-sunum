@@ -1,6 +1,11 @@
 // SAHİBİ: işçi 'anlatim'. S4 — İki farklı soru (slayt 8). Metinler SPEC.md'den birebir.
 // Olay: tek gürültü bulutu → gövde çizilir → ikiye ayrılır. Üst kol sıradaki kelimelere (token dizisi),
 // alt kol fenere akar; fener bulanıklıktan doğar. Scroll yalnız state.p'yi tweenler, render onu okur.
+// BEAT tablosu (konuşma Rev6 §2, Salih'in son karşılaştırma cümlesi; pin +=380%):
+//  0–.14  bulut + başlık belirir → "Kısacası" (hareket .00–.08, dinlenme .08–.14)
+//  .14–.30 ikiye ayrılacak yolun gövdesi çizilir → karşılaştırmaya giriş (hareket .14–.26, dinlenme .26–.30)
+//  .30–.56 üst kol + kelime kutuları + ChatGPT sorusu → "ChatGPT 'sıradaki kelime ne?' diye sorarken" (hareket .30–.46, dinlenme .46–.56)
+//  .56–1   alt kol + fener + görsel model sorusu → "bu modeller 'bu karın altında ne var?' diye soruyor" (hareket .56–.84, dinlenme .84–1)
 const NS = 'http://www.w3.org/2000/svg';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -40,7 +45,9 @@ export default async function init(el, ctx) {
   const img = el.querySelector('.s04-img'), qa = el.querySelector('.s04-qa'), qb = el.querySelector('.s04-qb');
   const head = el.querySelector('.s04-head'), cam = el.querySelector('.s04-cam');
   // Kamera anahtarları [p, x%, y%, scale, rotX, rotY]: buluta dalış → üst kol → alt kol → geri çekil
-  const CAM = [[0, 12, 4, 1.45, 14, 26], [.22, 6, 0, 1.25, 10, 16], [.45, -14, 10, 1.18, 6, -10], [.7, -12, -10, 1.15, -6, -14], [.92, 0, 0, 1, 4, -4], [1, 0, 0, 1, 4, -4]];
+  const CAM = [[0, 12, 4, 1.45, 14, 26], [.08, 9, 2, 1.35, 12, 21], [.14, 9, 2, 1.35, 12, 21],
+    [.26, 6, 0, 1.25, 10, 16], [.30, 6, 0, 1.25, 10, 16], [.46, -14, 10, 1.18, 6, -10],
+    [.56, -14, 10, 1.18, 6, -10], [.84, 0, 0, 1, 4, -4], [1, 0, 0, 1, 4, -4]];
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
   const onPointer = (e) => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; };
   let time = 0, lastP = 0;
@@ -85,24 +92,24 @@ export default async function init(el, ctx) {
   }
   function render(p) {
     lastP = p; camera(p);
-    const tIn = ss(seg(p, 0, .12)), tTrunk = ss(seg(p, .12, .3)), tUp = ss(seg(p, .3, .5)), tDown = ss(seg(p, .55, .75));
-    fade(head, ss(seg(p, 0, .1)));
+    const tIn = ss(seg(p, 0, .08)), tTrunk = ss(seg(p, .14, .26)), tUp = ss(seg(p, .3, .4)), tDown = ss(seg(p, .56, .68));
+    fade(head, ss(seg(p, 0, .07)));
     halo.style.opacity = tIn * (1 - .6 * tDown);
     draw('trunk', tTrunk); draw('up', tUp); draw('down', tDown);
-    const tp = seg(p, .42, .58);
+    const tp = seg(p, .34, .44);
     tokens.forEach((r, i) => r.classList.toggle('is-on', tp * (TOK + .2) >= i + .1));
-    fade(qa, ss(seg(p, .4, .52)));
-    const ti = ss(seg(p, .66, .86));
+    fade(qa, ss(seg(p, .38, .46)));
+    const ti = ss(seg(p, .62, .78));
     img.style.opacity = ti;
     img.style.filter = ti < 1 ? `blur(${((1 - ti) * 24).toFixed(1)}px) saturate(${(.3 + .7 * ti).toFixed(2)})` : 'none';
     img.style.transform = `scale(${(1.06 - .06 * ti).toFixed(3)})`;
     img.classList.toggle('is-hot', ti > .95);
-    fade(qb, ss(seg(p, .78, .9)));
+    fade(qb, ss(seg(p, .74, .84)));
     for (const o of dots) {
       const jit = 3 + (1 - tTrunk) * 9;
       let x = o.hx + Math.sin(o.ph + p * 30 + time * (1 + o.d)) * jit, y = o.hy + Math.cos(o.ph * 1.3 + p * 26 + time * 1.3) * jit;
       let op = tIn * (.35 + .5 * o.d);
-      const [a, b] = o.branch === 'up' ? [.22, .5] : [.48, .78];
+      const [a, b] = o.branch === 'up' ? [.16, .42] : [.5, .74];
       const f = ss(seg(p, a + o.d * .12, b - .1 + o.d * .1));
       if (f > 0) {
         const L1 = paths.trunk.len, s = f * (L1 + paths[o.branch].len);
@@ -127,7 +134,7 @@ export default async function init(el, ctx) {
   gsap.ticker.add(tick);
   const tween = gsap.to(state, {
     p: 1, ease: 'none', onUpdate: () => render(state.p),
-    scrollTrigger: { trigger: el, start: 'top top', end: '+=320%', pin: true, scrub: 0.8, invalidateOnRefresh: true },
+    scrollTrigger: { trigger: el, start: 'top top', end: '+=380%', pin: true, scrub: 0.8, invalidateOnRefresh: true },
   });
   const cleanup = () => { observer.disconnect(); gsap.ticker.remove(tick); tween.kill(); removeEventListener('pointermove', onPointer); removeEventListener('pagehide', cleanup); };
   addEventListener('pagehide', cleanup, { once: true });
