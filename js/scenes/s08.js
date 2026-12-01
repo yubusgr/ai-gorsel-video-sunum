@@ -12,6 +12,7 @@ export default async function init(el, ctx) {
   const { gsap, SplitText, reduced } = ctx;
   await ctx.loadCSS('./scenes/s08.css');
   el.classList.add('s08');
+  if (window.__sunum?.hafif) el.classList.add('is-hafif');
   el.innerHTML = `
     <div class="s08__p s08__p15 wrap">
       <p class="eyebrow">${EB}</p>

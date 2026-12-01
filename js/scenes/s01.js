@@ -15,6 +15,7 @@ export default async function init(el, ctx) {
   const { gsap, SplitText, reduced } = ctx;
   await ctx.loadCSS('./scenes/s01.css');
   el.classList.add('s01');
+  if (window.__sunum?.hafif) el.classList.add('is-hafif');
   const ticks = Array.from({ length: 12 }, (_, i) => {
     const a = (i / 12) * Math.PI * 2, r1 = 92, r2 = 86;
     return `<line class="s01__tick" x1="${100 + r1 * Math.sin(a)}" y1="${100 - r1 * Math.cos(a)}" x2="${100 + r2 * Math.sin(a)}" y2="${100 - r2 * Math.cos(a)}"/>`;

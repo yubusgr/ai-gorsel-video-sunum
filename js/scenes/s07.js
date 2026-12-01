@@ -6,6 +6,7 @@ export default async function init(el, ctx) {
   const { gsap, SplitText, reduced } = ctx;
   await ctx.loadCSS('./scenes/s07.css');
   el.classList.add('s07');
+  if (window.__sunum?.hafif) el.classList.add('is-hafif');
   el.innerHTML = `
     <div class="s07__a">
       <div class="wrap s07__alay">

@@ -5,6 +5,7 @@ export default async function init(el, ctx) {
   const { gsap, SplitText, reduced } = ctx;
   await ctx.loadCSS('./scenes/s14.css');
   el.classList.add('s14');
+  if (window.__sunum?.hafif) el.classList.add('is-hafif');
   el.innerHTML = `
     <div class="s14__stage">
       <div class="s14__bg"><img src="${ctx.asset('img/kampus-2080.webp')}" alt="" width="1672" height="941" loading="lazy"></div>
@@ -50,7 +51,7 @@ export default async function init(el, ctx) {
     const pts = [];
     const step = Math.max(4, Math.round(W / 260));
     for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (data[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
-    const N = Math.min(pts.length, 1400);
+    const N = Math.min(pts.length, window.__sunum?.hafif ? 900 : 1400); // fare tepkisi yok (S14 fareye bağlı değil)
     P = Array.from({ length: N }, (_, i) => {
       const t = pts[Math.floor(i * pts.length / N)];
       const a = Math.random() * Math.PI * 2, d = 0.35 + Math.random() * 0.6;
