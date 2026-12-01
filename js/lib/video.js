@@ -14,7 +14,7 @@ let locked = null;            // kilitli video
 export function configure({ lenis } = {}) { lenisRef = lenis || null; }
 export const isLocked = () => !!locked;
 function lockFor(v) {
-  if (v.loop || v.dataset.lock === '0') return;
+  return; // 2026-12-02 Yusuf: kaydırma kilidi kapalı, kaydırma her zaman serbest
   locked = v; lenisRef?.stop(); document.documentElement.classList.add('is-video-locked');
   v.addEventListener('ended', release, { once: true });
 }
