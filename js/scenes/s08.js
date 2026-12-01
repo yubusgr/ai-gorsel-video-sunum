@@ -95,8 +95,9 @@ export default async function init(el, ctx) {
   const groups = [...p15.querySelectorAll('.s08__cards')];
   const tl15 = gsap.timeline({ scrollTrigger: { trigger: p15, start: 'top top', end: '+=200%', pin: true, scrub: 0.6,
     invalidateOnRefresh: true } })
-    .from(p15.querySelectorAll('.s08__gname'), { opacity: 0, duration: 0.3 })
-    .from(p15.querySelectorAll('.s08__card'), { opacity: 0, z: (i) => -900 - i * 160, rotateY: (i) => (i % 3 - 1) * 38, rotateX: (i) => (i < 3 ? 22 : -22), x: (i) => (i % 3 - 1) * 180, y: (i) => (i < 3 ? -120 : 120), duration: 1.4, stagger: 0.08, ease: 'power3.out' }, '<')
+    .from(p15.querySelectorAll('.s08__gname')[0], { opacity: 0, duration: 0.3 })
+    .from(p15.querySelectorAll('.s08__gname')[1], { opacity: 0, duration: 0.3 }, 0.9) // "Videoda…" cümlesiyle
+    .from(p15.querySelectorAll('.s08__card'), { opacity: 0, z: (i) => -900 - i * 160, rotateY: (i) => (i % 3 - 1) * 38, rotateX: (i) => (i < 3 ? 22 : -22), x: (i) => (i % 3 - 1) * 180, y: (i) => (i < 3 ? -120 : 120), duration: 1.4, stagger: (i) => i * 0.08 + (i >= 3 ? 0.8 : 0), ease: 'power3.out' }, 0)
     .to(dec, { p: 1, duration: 2, ease: 'none', onUpdate: paint }, '<0.4')
     .to({}, { duration: 0.3 })
     .addLabel('shuffle');
@@ -137,9 +138,11 @@ export default async function init(el, ctx) {
   gsap.set(lc.chars, { opacity: 0 });
   gsap.set(long, { clipPath: 'inset(0 0 0 100%)' });
   gsap.set(bar, { left: '0%' });
-  gsap.timeline({ scrollTrigger: { trigger: p17, start: 'top top', end: '+=180%', pin: true, scrub: 0.6 } })
+  gsap.timeline({ scrollTrigger: { trigger: p17, start: 'top top', end: '+=200%', pin: true, scrub: 0.6 } })
+    // konuşma: "iki kelime yazıyordum, sonuç sıradan" → "boşlukları model dolduruyor" → detaylı prompt
     .from(p17.querySelector('.s08__cap--s'), { opacity: 0, y: 10, duration: 0.3 })
-    .to({}, { duration: 0.3 })
+    .from(p17.querySelector('.s08__h17 .lead'), { opacity: 0, y: 10, duration: 0.3 })
+    .to({}, { duration: 0.2 })
     .to(p17.querySelector('.s08__cap--s'), { opacity: 0.35, duration: 0.3 })
     .to(lc.chars, { opacity: 1, stagger: 1.6 / lc.chars.length, duration: 0.01, ease: 'none' }, '<')
     .to(long, { clipPath: 'inset(0 0 0 0%)', ease: 'none', duration: 1.6 }, '<')

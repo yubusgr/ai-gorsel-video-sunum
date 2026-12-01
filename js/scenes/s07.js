@@ -45,7 +45,7 @@ export default async function init(el, ctx) {
   if (reduced) { el.classList.add('is-static'); return; }
 
   // Slayt 13 — v2 "olay": el karanlıkta, çok yakından başlar (yalnız parmaklar). Kaydırdıkça kamera geri çekilir,
-  // el tümüyle görünür. Sabitlendiği an her şey susar: 2 saniye boyunca etraf karanlığa gömülür, ışık yalnız
+  // el tümüyle görünür. Sabitlendiği an her şey susar: duraklama boyunca etraf karanlığa gömülür, ışık yalnız
   // parmaklarda kalır (sessizlik). Ardından halka elle çizilir gibi parmakları sarar ve bir kez nabız atar.
   const a = el.querySelector('.s07__a');
   const fig = a.querySelector('.s07__hand');
@@ -55,27 +55,20 @@ export default async function init(el, ctx) {
   const st = SplitText.create(a.querySelector('.s07__t'), { type: 'words,chars', mask: 'chars' });
   gsap.set(ring, { drawSVG: '0%' });
   gsap.set(hush, { opacity: 0 });
-  let moment;
-  const reset = () => { moment?.kill(); gsap.set(ring, { drawSVG: '0%', scale: 1 }); gsap.set([hush], { opacity: 0 }); gsap.set(txt, { opacity: 1 }); };
-  const play = () => {
-    moment?.kill();
-    moment = gsap.timeline()
-      .to(hush, { opacity: 1, duration: 1.2, ease: 'power2.inOut' })
-      .to(txt, { opacity: .35, duration: 1.2, ease: 'power2.inOut' }, '<')
-      .to({}, { duration: .8 }) // 2 sn sessizlik
-      .to(ring, { drawSVG: '100%', duration: 1.1, ease: 'power2.inOut' })
-      .to(ring, { scale: 1.04, svgOrigin: '850 560', duration: .25, yoyo: true, repeat: 1, ease: 'sine.inOut' })
-      .to(hush, { opacity: .55, duration: .8 }, '<')
-      .to(txt, { opacity: 1, duration: .8 }, '<');
-  };
-  gsap.timeline({ scrollTrigger: { trigger: a, start: 'top top', end: '+=240%', pin: true, scrub: .6,
-    onLeave: () => { moment?.progress(1); }, onLeaveBack: reset } })
+  gsap.timeline({ scrollTrigger: { trigger: a, start: 'top top', end: '+=240%', pin: true, scrub: .6 } })
     .fromTo(img, { scale: 2.4, xPercent: -8, yPercent: -10, opacity: .2 }, { scale: 1, xPercent: 0, yPercent: 0, opacity: 1, duration: 1.2, ease: 'power2.out' })
     .fromTo(fig, { rotationY: -28, rotationX: 10, z: -160 }, { rotationY: 0, rotationX: 0, z: 0, duration: 1.2, ease: 'power2.out' }, '<')
-    .from(a.querySelector('.eyebrow'), { opacity: 0, duration: .3 }, '<.5')
+    // Konuşma sırası: "Ekrandaki ele bakın" → el; sessizlik + halka; "altı parmağı var" → başlık;
+    // "kural bilmiyor, taklit ediyor" → ifadeler.
+    .to(hush, { opacity: 1, duration: 1.2, ease: 'power2.inOut' })
+    .to(txt, { opacity: .35, duration: 1.2, ease: 'power2.inOut' }, '<')
+    .to({}, { duration: .8 }) // konuşmadaki sessizlik için kaydırma payı
+    .to(ring, { drawSVG: '100%', duration: 1.1, ease: 'power2.inOut' })
+    .to(ring, { scale: 1.04, svgOrigin: '850 560', duration: .25, yoyo: true, repeat: 1, ease: 'sine.inOut' })
+    .to(hush, { opacity: .55, duration: .8 }, '<')
+    .to(txt, { opacity: 1, duration: .8 }, '<')
+    .from(a.querySelector('.eyebrow'), { opacity: 0, duration: .3 })
     .from(st.chars, { yPercent: 110, stagger: .04, duration: .6, ease: 'power3.out' }, '<')
-    .call(() => { if (!moment || !moment.isActive() && moment.progress() < 1) play(); }, null, '>')
-    .to({}, { duration: 1.6 }) // halka anı için kaydırma payı
     .from(a.querySelectorAll('.s07__p'), { opacity: 0, y: 16, stagger: .25, duration: .5 })
     .to({}, { duration: .5 });
 
@@ -87,6 +80,7 @@ export default async function init(el, ctx) {
     .fromTo(e, { x: () => v.offsetWidth, y: 0 }, { x: 0, duration: .5, ease: 'power2.inOut', immediateRender: true }, '+=.1')
     .fromTo(v, { x: () => -e.offsetWidth }, { x: 0, duration: .5, ease: 'power2.inOut', immediateRender: true }, '<')
     .fromTo(e, { y: 0 }, { keyframes: { y: ['0em', '-0.35em', '0em'] }, duration: .5 }, '<')
-    .from(b.querySelectorAll('.s07__bp'), { opacity: 0, y: 16, stagger: .15, duration: .3 })
-    .from(b.querySelectorAll('.s07__imgs .media'), { opacity: 0, rotationY: -70, rotationX: 15, z: -200, transformOrigin: '0% 50%', stagger: .15, duration: .5, ease: 'power2.out' }, '<');
+    // "KAHEV çıkıyor" → bozuk örnekler; "azaldı ama bitmedi, önce ellere bakın" → ifadeler.
+    .from(b.querySelectorAll('.s07__imgs .media'), { opacity: 0, rotationY: -70, rotationX: 15, z: -200, transformOrigin: '0% 50%', stagger: .15, duration: .5, ease: 'power2.out' })
+    .from(b.querySelectorAll('.s07__bp'), { opacity: 0, y: 16, stagger: .15, duration: .3 });
 }

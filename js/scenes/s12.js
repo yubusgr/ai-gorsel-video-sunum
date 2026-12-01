@@ -44,9 +44,11 @@ export default async function init(el, ctx) {
     // perde açılır + kamera geri çekilir
     .to(bg1, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power2.inOut' }, 0)
     .to(bg1.querySelector('img'), { scale: 1, rotateX: 0, z: 0, duration: 2.6, ease: 'none' }, 0)
+    // konuşma sırası: "Kamera yok, oyuncu yok, set yok" → "Peki bu iş nereye gidecek?" → "fikri olan herkes…"
     .from(t1.querySelector('.eyebrow'), { opacity: 0, duration: 0.2 }, 0.3)
-    .from(s1.words, { yPercent: 110, stagger: 0.08, duration: 0.5, ease: 'power3.out' }, 0.5)
-    .from(t1.querySelectorAll('.lead'), { opacity: 0, y: 16, stagger: 0.3, duration: 0.4 }, 1.3)
+    .from(t1.querySelectorAll('.lead')[0], { opacity: 0, y: 16, duration: 0.4 }, 0.5)
+    .from(s1.words, { yPercent: 110, stagger: 0.08, duration: 0.5, ease: 'power3.out' }, 1.0)
+    .from(t1.querySelectorAll('.lead')[1], { opacity: 0, y: 16, duration: 0.4 }, 1.7)
     .to({}, { duration: 0.5 })
     // iris: kampüs görseli sağdan doğar, ilk metin geri çekilir
     .to(t1, { autoAlpha: 0, y: -24, duration: 0.4 })

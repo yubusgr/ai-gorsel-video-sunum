@@ -64,11 +64,11 @@ export default async function init(el, ctx) {
       xPercent: (i) => (i % 2 ? 1 : -1) * (14 + ((i * 37) % 23)),
       opacity: (i) => 0.35 + ((i * 13) % 5) / 10,
       rotateX: (i) => (i % 2 ? 70 : -70), z: (i) => -120 - ((i * 53) % 200),
-    }, { xPercent: 0, rotateX: 0, z: 0, opacity: 1, duration: 1.4, ease: 'power2.inOut', stagger: { each: 0.06, from: 'center' } }, bi * 0.35);
+    }, { xPercent: 0, rotateX: 0, z: 0, opacity: 1, duration: 1.4, ease: 'power2.inOut', stagger: { each: 0.06, from: 'center' } }, (1 - bi) * 0.35); // konuşma: önce Will Smith (izinsiz yüz), sonra sahte yatırım reklamları
   });
   tl19.set(p19.querySelectorAll('.s09__card img'), { opacity: 1 })
     .to(p19.querySelectorAll('.s09__strips'), { opacity: 0, duration: 0.2 })
-    .from(p19.querySelectorAll('.s09__cap'), { opacity: 0, y: 12, duration: 0.5, stagger: 0.3 }, '<')
+    .from([...p19.querySelectorAll('.s09__cap')].reverse(), { opacity: 0, y: 12, duration: 0.5, stagger: 0.3 }, '<')
     .to({}, { duration: 0.5 });
 
   // 20: Papa görünür → üretim katmanı yukarıdan aşağı yavaşça iner → etiket o katmanın kenarında belirir
