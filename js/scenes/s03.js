@@ -21,6 +21,8 @@ const clamp = (x) => Math.min(1, Math.max(0, x));
 const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 export default async function init(el, ctx) {
+  // Kumanda durakları: beat tablosundaki dinlenme noktaları (main.js okur)
+  if (window.__sunum?.beats) window.__sunum.beats.s03 = [0.25, 0.46, 0.58, 0.74, 0.94];
   const { gsap } = ctx;
   await ctx.loadCSS('../css/scenes/s03.css');
   el.classList.toggle('is-lite', HAFIF());

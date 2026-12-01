@@ -14,6 +14,8 @@ const seg = (p, a, b) => clamp((p - a) / (b - a));
 const ss = (t) => t * t * (3 - 2 * t);
 
 export default async function init(el, ctx) {
+  // Kumanda durakları: beat tablosundaki dinlenme noktaları (main.js okur)
+  if (window.__sunum?.beats) window.__sunum.beats.s04 = [0.11, 0.28, 0.51, 0.92];
   const { gsap } = ctx;
   await ctx.loadCSS('../css/scenes/s04.css');
   el.classList.toggle('is-lite', HAFIF());

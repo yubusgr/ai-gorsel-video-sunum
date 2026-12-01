@@ -29,6 +29,8 @@ const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 
 const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
 
 export default async function init(el, ctx) {
+  // Kumanda durakları: beat tablosundaki dinlenme noktaları (main.js okur)
+  if (window.__sunum?.beats) window.__sunum.beats.s02 = [0.36, 0.59, 0.72, 0.84, 0.96];
   const { gsap } = ctx;
   await ctx.loadCSS('../css/scenes/s02.css');
   el.classList.toggle('is-lite', HAFIF());

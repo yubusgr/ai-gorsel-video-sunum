@@ -15,6 +15,8 @@ const ss = (t) => t * t * (3 - 2 * t);
 const REP = 2; // her dizi 2 kez → uzun şerit
 
 export default async function init(el, ctx) {
+  // Kumanda durakları: beat tablosundaki dinlenme noktaları (main.js okur)
+  if (window.__sunum?.beats) window.__sunum.beats.s05 = [0.28, 0.48, 0.72, 0.95];
   const { gsap } = ctx;
   await ctx.loadCSS('../css/scenes/s05.css');
   el.classList.toggle('is-lite', HAFIF());
