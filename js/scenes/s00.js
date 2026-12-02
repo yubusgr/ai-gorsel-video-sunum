@@ -2,7 +2,7 @@
 // S0 — Kapak, v2 "olay": ekran simsiyah, buzul kütüphane yalnız başlık harflerinin içinden görünür.
 // Kaydırdıkça kamera bir harfin içine dalar (harfler devleşir), görsel tüm ekranı yutar,
 // ardından katı başlık buz glow ile görselin üstüne iner, isimler gelir.
-const DATA = { title: 'Yapay zekâ ile görsel ve video üretimi', sub: 'Yusuf Gürsoy · Salih Emir Parlak   ·   4 Aralık 2026' };
+const DATA = { title: 'Yapay zekâ ile görsel ve video üretimi', sub: 'Yusuf Gürsoy · Salih Emir Pedik   ·   4 Aralık 2026' };
 const IMG = 'img/giris-buzul-kutuphane.webp';
 
 export default async function init(el, ctx) {
