@@ -42,7 +42,7 @@
 
 ### S0 — Kapak (slayt 1) · tipografi
 - Başlık: **Yapay zekâ ile görsel ve video üretimi**
-- Alt satır: **Yusuf Gürsoy · Salih Emir Pedik   ·   4 Aralık 2026**
+- Alt satır: **Yusuf Gürsoy · Salih Emir Pedük   ·   4 Aralık 2026**
 - Animasyon: SplitText harf maskesi açılış, başlık buz glow, isimler fade. Arkada bulanık/karartılmış görsel, yavaş parallax.
 - Medya: `assets/img/giris-buzul-kutuphane.webp` (1536x1024, cover + scrim)
 
@@ -127,7 +127,7 @@
 - Medya: `video/hamam-bocegi.mp4` (1280x720, sound:true), poster `img/poster-hamam.webp`
 
 ### S14 — Kapanış (slayt 30) · tipografi
-- Başlık **Dinlediğiniz için teşekkürler** · **Yusuf Gürsoy · Salih Emir Pedik**
+- Başlık **Dinlediğiniz için teşekkürler** · **Yusuf Gürsoy · Salih Emir Pedük**
 - Animasyon: yavaş glow söner; arka plan kampüs görseli karartmalı.
 - Medya: `img/kampus-2080.webp`
 

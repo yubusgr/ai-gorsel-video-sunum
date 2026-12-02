@@ -14,7 +14,7 @@ export default async function init(el, ctx) {
       <div class="wrap center s14__in">
         <div>
           <h2 class="hero s14__title" data-title="Dinlediğiniz için teşekkürler">Dinlediğiniz için teşekkürler</h2>
-          <p class="lead muted s14__names">Yusuf Gürsoy · Salih Emir Pedik</p>
+          <p class="lead muted s14__names">Yusuf Gürsoy · Salih Emir Pedük</p>
         </div>
       </div>
     </div>`;
